@@ -25,10 +25,10 @@ a.lk{color:#F6EFE2}a.lk:hover{color:#FFFFFF}
 a.card{background:#FBF7EE;color:#2B2118;text-decoration:none;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:6px;border:1px solid #E6DAC3}
 a.card:hover{border-color:#A3211B;color:#2B2118}
 
-header{position:sticky;top:0;z-index:60}
+header{z-index:60}
 .mmc,.mmb{display:none}
 @media (max-width:860px){
-header{flex-wrap:nowrap!important;gap:0!important;padding:8px 16px!important}
+header{position:sticky;top:0;flex-wrap:nowrap!important;gap:0!important;padding:8px 16px!important}
 header>a img{height:46px!important}
 header>a span{font-size:17px!important}
 .mmb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid #2B2118;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;margin-left:auto;background:#FBF7EE;color:#2B2118;user-select:none}
@@ -175,11 +175,11 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 </div>
 </footer>
 
-<div style="position: sticky; bottom: 20px; height: 0; z-index: 50">
+<div style="position: sticky; bottom: 20px; height: 0; z-index: 90">
 <div style="position: absolute; right: 20px; bottom: 0; font-family: 'Mulish', system-ui, sans-serif; color: #2B2118; line-height: 1.5; display: flex; flex-direction: column; align-items: flex-end; gap: 12px">
 
 <sc-if value="{{open}}" hint-placeholder-val="{{false}}">
-<div style="width: min(360px, calc(100vw - 40px)); height: min(540px, calc(100vh - 110px)); background: #FBF7EE; border: 1px solid #E6DAC3; border-radius: 20px; box-shadow: 0 18px 50px rgba(43,33,24,.28); display: flex; flex-direction: column; overflow: hidden">
+<div style="width: min(360px, calc(100vw - 40px)); height: min(540px, calc(100vh - 170px)); background: #FBF7EE; border: 1px solid #E6DAC3; border-radius: 20px; box-shadow: 0 18px 50px rgba(43,33,24,.28); display: flex; flex-direction: column; overflow: hidden">
 <div style="background: #3F5A2E; color: #F6EFE2; padding: 14px 16px; display: flex; align-items: center; gap: 12px">
 <span style="width: 42px; height: 42px; border-radius: 50%; background: #F6EFE2; display: flex; align-items: center; justify-content: center; flex: none">
 <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3F5A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14z"></path><path d="M5 19l8-8"></path></svg>
