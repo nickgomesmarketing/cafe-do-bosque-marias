@@ -29,7 +29,16 @@ a.card:hover{border-color:#A3211B;color:#2B2118}
 header{z-index:60}
 @media (max-width:860px){.topbar{display:none}}
 .mmc,.mmb{display:none}
-@media (max-width:860px){
+@media (min-width:1301px){
+header{flex-wrap:nowrap!important;gap:12px!important;padding:12px 24px!important}
+header>a{flex:none}
+header>a img{height:66px!important}
+header>a span{font-size:19px!important;white-space:nowrap}
+header nav{flex-wrap:nowrap!important;gap:0!important;white-space:nowrap}
+header nav a.nl{font-size:14px;padding:10px 8px}
+header nav a.btn{padding:12px 18px;font-size:14px;margin-left:4px!important}
+}
+@media (max-width:1300px){
 header{position:sticky;top:0;flex-wrap:nowrap!important;gap:0!important;padding:8px 16px!important}
 header>a img{height:46px!important}
 header>a span{font-size:17px!important}
