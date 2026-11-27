@@ -41,6 +41,14 @@ function db(): PDO {
         criado INT NOT NULL, atualizado INT NOT NULL, UNIQUE (token))");
     $pdo->exec("CREATE TABLE IF NOT EXISTS config (k VARCHAR(40) PRIMARY KEY, v VARCHAR(100) NOT NULL)");
     $pdo->exec("CREATE TABLE IF NOT EXISTS falhas_login (id $pk, ip VARCHAR(45) NOT NULL, ts INT NOT NULL)");
+    // migração v2: previsão de chamada (eta) por senha
+    try { $v = $pdo->query("SELECT v FROM config WHERE k='schema_v'")->fetchColumn(); } catch (Throwable $e) { $v = false; }
+    if ((int)$v < 2) {
+        foreach (["ALTER TABLE fila ADD COLUMN eta INT NULL", "ALTER TABLE fila ADD COLUMN eta_sig VARCHAR(40) NULL"] as $sql) {
+            try { $pdo->exec($sql); } catch (Throwable $e) { /* coluna já existe */ }
+        }
+        $pdo->exec($v === false ? "INSERT INTO config (k,v) VALUES ('schema_v','2')" : "UPDATE config SET v='2' WHERE k='schema_v'");
+    }
     return $pdo;
 }
 
@@ -94,4 +102,15 @@ function espera_para(int $pos): int {
     $base = cfg_get('espera_base', 10); $passo = cfg_get('espera_passo', 5);
     $m = $base + max(0, $pos - 1) * $passo;
     return (int)(ceil($m / 5) * 5);
+}
+
+/** Previsão de chamada (timestamp) da senha, refeita só quando a posição ou a regra de espera mudam. */
+function eta_para(array $r, int $pos): int {
+    $sig = $pos . '|' . cfg_get('espera_base', 10) . '|' . cfg_get('espera_passo', 5);
+    $eta = ($r['eta'] ?? null) === null ? null : (int)$r['eta'];
+    if ($eta === null || ($r['eta_sig'] ?? '') !== $sig) {
+        $eta = time() + espera_para($pos) * 60;
+        db()->prepare("UPDATE fila SET eta=?, eta_sig=? WHERE id=?")->execute([$eta, $sig, $r['id']]);
+    }
+    return $eta;
 }

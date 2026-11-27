@@ -45,10 +45,12 @@ if ($a === 'fila') {
     $q->execute([hoje()]);
     $agora = time(); $out = []; $g = 0; $p = 0;
     foreach ($q->fetchAll() as $r) {
-        if ($r['status'] === 'aguardando') { $g++; $p += (int)$r['pessoas']; }
+        $atraso = 0;
+        if ($r['status'] === 'aguardando') { $g++; $p += (int)$r['pessoas']; $atraso = max(0, $agora - eta_para($r, $g)); }
         $out[] = ['id' => (int)$r['id'], 'senha' => 'M ' . $r['n'], 'nome' => $r['nome'], 'fone' => $r['fone'],
                   'pessoas' => (int)$r['pessoas'], 'status' => $r['status'], 'origem' => $r['origem'],
-                  'min' => max(0, intdiv($agora - (int)$r['criado'], 60))];
+                  'min' => max(0, intdiv($agora - (int)$r['criado'], 60)),
+                  'atraso' => intdiv($atraso, 60)];
     }
     $q = $pdo->prepare("SELECT status, COUNT(*) c FROM fila WHERE dia=? GROUP BY status"); $q->execute([hoje()]);
     $tot = []; foreach ($q->fetchAll() as $r) { $tot[$r['status']] = (int)$r['c']; }

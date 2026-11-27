@@ -170,6 +170,7 @@ function desenhaFila(){
     c.appendChild(el('div','senha',r.senha));
     var i=el('div','info');i.appendChild(el('div','nm',r.nome));
     i.appendChild(el('div','sub',r.pessoas+(r.pessoas===1?' pessoa':' pessoas')+' · '+(r.min===0?'chegou agora':'há '+r.min+' min')+(r.origem==='balcao'?' · balcão':'')+(r.fone?' · '+fmtFone(r.fone):'')));
+    if(r.status==='aguardando'&&r.atraso>0){var at=el('div','sub','⏰ Passou da previsão há '+r.atraso+' min');at.style.color='#8E1B16';at.style.fontWeight='700';i.appendChild(at);}
     c.appendChild(i);
     var a=el('div','acts');
     if(r.status==='aguardando'){var b=el('button','btn','Chamar mesa');b.onclick=acao('fila_chamar',r.id);a.appendChild(b);}

@@ -151,6 +151,7 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 <div style="background: #F1E7D2; border-radius: 14px; padding: 14px; text-align: center"><div style="font-size: 12px; color: #55463A">Espera estimada</div><div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 30px; line-height: 1.1">{{esperaEst}}</div></div>
 </div>
 <div style="font-size: 14px; font-weight: 700; text-align: center">{{frente}}</div>
+<sc-if value="{{temAtraso}}" hint-placeholder-val="{{false}}"><div role="status" style="background: #FBEFD5; border: 1.5px solid #D9A93B; color: #5C4306; border-radius: 14px; padding: 14px 16px; font-size: 15px; line-height: 1.45"><b>Estamos um pouco atrasados.</b><br>{{atrasoTxt}}</div></sc-if>
 <div style="display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: #55463A"><span style="width: 8px; height: 8px; border-radius: 50%; background: #3F5A2E; display: inline-block"></span>{{live}}</div>
 <p style="margin: 0; font-size: 14px; color: #55463A">Pode passear pelo bosque ou conhecer a vitrine da padaria. Quando a mesa estiver pronta, nossa equipe chama você pelo WhatsApp.</p>
 <button type="button" onClick="{{sair}}" style="margin-top: auto; min-height: 48px; border: 1.5px solid #2B2118; border-radius: 999px; background: #FBF7EE; color: #2B2118; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Sair da fila</button>
@@ -290,10 +291,26 @@ setTimeout(() => {
 const tudo = () => { this.atualizar(); this.resumir(); };
 tudo();
 setInterval(() => this.atualizar(), 3000);
+setInterval(() => this.setState({ tick: Date.now() }), 5000);
 setInterval(() => this.resumir(), 4000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { tudo(); } });
 window.addEventListener('pageshow', tudo); window.addEventListener('focus', tudo); window.addEventListener('online', tudo);
 }, 0);
+}
+restante() {
+const m = this.state.meu; if (!m) { return 0; }
+return m.faltamSeg - (Date.now() - (this.state.recebidoEm || Date.now())) / 1000;
+}
+fmtEspera() {
+const rest = this.restante();
+if (rest <= 0) { return 'Atrasada'; }
+if (rest <= 60) { return '< 1 min'; }
+return '~' + Math.ceil(rest / 60) + ' min';
+}
+msgAtraso() {
+const m = this.state.meu; if (!m || this.restante() > 0) { return ''; }
+const atraso = Math.max(m.atrasoSeg || 0, -this.restante());
+return atraso >= 600 ? 'Pedimos desculpas pela demora. Você continua na fila e a equipe já sabe que a sua mesa está atrasada. Se preferir, fale com a recepção.' : 'A sua mesa está levando um pouco mais que o previsto, mas a equipe já está cuidando disso. Você continua na mesma posição. Obrigado pela paciência!';
 }
 agora() { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'); }
 resumir() { chamar('api/fila.php?a=resumo').then((r) => this.setState({ resumo: r, hora: this.agora(), falha: false })).catch(() => this.setState({ falha: true })); }
@@ -303,7 +320,7 @@ if (!s.token) { return; }
 chamar('api/fila.php?a=meu&token=' + encodeURIComponent(s.token)).then((m) => {
 if (m.status === 'chamado' && this.state.ultimoStatus !== 'chamado') { try { if (navigator.vibrate) { navigator.vibrate([300, 150, 300]); } } catch (e) { } }
 if (m.hoje === false) { lsSet('cdb_fila', ''); this.setState({ token: '', meu: null, ultimoStatus: '' }); return; }
-this.setState({ meu: m, ultimoStatus: m.status, hora: this.agora(), falha: false });
+this.setState({ meu: m, recebidoEm: Date.now(), ultimoStatus: m.status, hora: this.agora(), falha: false });
 }).catch((e) => { if (/n.o encontrada/i.test(e.message)) { lsSet('cdb_fila', ''); this.setState({ token: '', meu: null }); } else { this.setState({ falha: true }); } });
 }
 renderVals() {
@@ -345,7 +362,7 @@ this.setState({ token: m.token, meu: m, ultimoStatus: m.status, enviando: false 
 sair: () => { chamar('api/fila.php?a=sair', { token: s.token }).then(() => this.atualizar()).catch(() => { }); },
 reiniciar: () => { lsSet('cdb_fila', ''); this.setState({ token: '', meu: null, nome: '', fone: '', pessoas: 2, erro: '', ultimoStatus: '' }); },
 nome1: meu ? meu.nome.split(' ')[0] : '', senha: meu ? meu.senha : '', meuPessoas: meu ? meu.pessoas : '',
-posicao: meu ? meu.posicao : 0, esperaEst: meu ? '~' + meu.espera + ' min' : '',
+posicao: meu ? meu.posicao : 0, esperaEst: meu ? this.fmtEspera() : '', atrasoTxt: meu ? this.msgAtraso() : '', temAtraso: !!(meu && this.msgAtraso()),
 live: s.falha ? 'Reconectando…' : 'Atualizado às ' + (s.hora || '--:--:--'),
 temResumo: !!s.resumo, esperaAgora: s.resumo ? (s.resumo.espera + ' min') : '', filaAgora: s.resumo ? (s.resumo.grupos === 0 ? 'Sem fila no momento' : s.resumo.grupos + (s.resumo.grupos === 1 ? ' grupo na fila' : ' grupos na fila')) : '',
 frente: meu ? (meu.aFrente === 0 ? 'Você é o próximo!' : (meu.aFrente === 1 ? '1 grupo na sua frente' : meu.aFrente + ' grupos na sua frente')) : ''

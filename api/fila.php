@@ -5,15 +5,20 @@ $min = (int)($CFG['min_por_grupo'] ?? 5);
 
 function ticket_publico(array $r, int $min): array {
     $pdo = db();
-    $pos = 0; $nF = 0;
+    $pos = 0; $nF = 0; $faltam = 0; $atraso = 0;
+    $agora = time();
     if ($r['status'] === 'aguardando') {
         $q = $pdo->prepare("SELECT COUNT(*) FROM fila WHERE dia=? AND status='aguardando' AND id<?");
         $q->execute([$r['dia'], $r['id']]);
         $nF = (int)$q->fetchColumn();
         $pos = $nF + 1;
+        $eta = eta_para($r, $pos);
+        $faltam = max(0, $eta - $agora);
+        $atraso = max(0, $agora - $eta);
     }
     return ['senha' => 'M ' . $r['n'], 'nome' => $r['nome'], 'pessoas' => (int)$r['pessoas'], 'status' => $r['status'],
-            'posicao' => $pos, 'aFrente' => $nF, 'espera' => $pos > 0 ? espera_para($pos) : 0, 'hoje' => $r['dia'] === hoje()];
+            'posicao' => $pos, 'aFrente' => $nF, 'espera' => (int)ceil($faltam / 60), 'faltamSeg' => $faltam, 'atrasoSeg' => $atraso,
+            'hoje' => $r['dia'] === hoje()];
 }
 
 if ($a === 'resumo') {
