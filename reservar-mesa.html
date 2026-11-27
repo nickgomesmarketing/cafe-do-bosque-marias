@@ -137,7 +137,6 @@ a.card:hover{border-color:#A3211B;color:#2B2118}
 <a class="btn" href="https://wa.me/message/5DKFRZGZQELSH1">Avisar a equipe no WhatsApp</a>
 <button type="button" onClick="{{reiniciar}}" style="min-height: 48px; padding: 0 22px; border: 1.5px solid #2B2118; border-radius: 999px; background: #FBF7EE; color: #2B2118; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Fazer outro pedido</button>
 </div>
-<div style="font-size: 12px; color: #8E1B16; background: #FBF1EF; border-radius: 12px; padding: 10px 14px">Demonstração: role a página até o painel da equipe e toque em "Confirmar" para ver a resposta chegar aqui.</div>
 </div>
 </sc-if>
 
@@ -184,49 +183,7 @@ a.card:hover{border-color:#A3211B;color:#2B2118}
 </div>
 </section>
 
-<section class="tx" style="background-color: #F1E7D2">
-<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: clamp(48px, 7vw, 88px) clamp(20px, 5vw, 72px); display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 8px; max-width: 700px">
-<span style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #8E1B16; font-weight: 700">Para a equipe</span>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(32px, 4vw, 48px); line-height: 1.1">Painel de reservas</h2>
-<p style="margin: 0; font-size: 17px; color: #55463A">Todos os pedidos chegam aqui. A Gabi ou a equipe confirma com um toque, e o WhatsApp abre com a mensagem pronta para o cliente.</p>
-</div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 14px">
-<div style="flex: 1 1 160px; background: #FBF7EE; border-radius: 16px; padding: 16px 20px"><div style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #55463A; font-weight: 700">Aguardando</div><div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 40px; line-height: 1.1; color: #8E1B16">{{nPend}}</div></div>
-<div style="flex: 1 1 160px; background: #FBF7EE; border-radius: 16px; padding: 16px 20px"><div style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #55463A; font-weight: 700">Confirmadas</div><div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 40px; line-height: 1.1; color: #3F5A2E">{{nConf}}</div></div>
-<div style="flex: 1 1 160px; background: #FBF7EE; border-radius: 16px; padding: 16px 20px"><div style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #55463A; font-weight: 700">Pessoas confirmadas</div><div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 40px; line-height: 1.1">{{pConf}}</div></div>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<sc-for list="{{filtros}}" as="f" hint-placeholder-count="3">
-<button type="button" onClick="{{f.pick}}" style="{{f.estilo}}">{{f.txt}}</button>
-</sc-for>
-</div>
-
-<div style="background: #FBF7EE; border-radius: 16px; padding: 8px 24px; overflow-x: auto">
-<div style="min-width: 860px; display: flex; flex-direction: column">
-<div style="display: grid; grid-template-columns: 130px 1.2fr 80px 1.3fr 120px 210px; gap: 12px; padding: 14px 0; border-bottom: 1.5px solid #B9A88A; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #55463A; font-weight: 700"><span>Data e hora</span><span>Nome</span><span>Pessoas</span><span>Observação</span><span>Status</span><span>Ação</span></div>
-<sc-for list="{{linhas}}" as="r" hint-placeholder-count="4">
-<div style="display: grid; grid-template-columns: 130px 1.2fr 80px 1.3fr 120px 210px; gap: 12px; padding: 12px 0; border-bottom: 1px solid #E6DAC3; align-items: center; font-size: 15px"><span style="font-weight: 700">{{r.quando}}</span><span>{{r.nome}}<br><span style="font-size: 12px; color: #55463A">{{r.fone}}</span></span><span>{{r.pessoas}}</span><span style="color: #55463A">{{r.obs}}</span><span><span style="{{r.badge}}">{{r.statusTxt}}</span></span>
-<span style="display: flex; flex-wrap: wrap; gap: 8px">
-<sc-if value="{{r.isPend}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{r.confirmar}}" style="min-height: 44px; border: 0; border-radius: 999px; background: #3F5A2E; color: #F6EFE2; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; padding: 0 16px">Confirmar</button><button type="button" onClick="{{r.semVaga}}" style="min-height: 44px; border: 1.5px solid #8E1B16; border-radius: 999px; background: #FBF7EE; color: #8E1B16; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; padding: 0 14px">Sem vaga</button></sc-if>
-<sc-if value="{{r.isConf}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{r.confirmar}}" style="min-height: 44px; border: 1.5px solid #3F5A2E; border-radius: 999px; background: #FBF7EE; color: #2F4522; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; padding: 0 14px">Reenviar</button><button type="button" onClick="{{r.cancelar}}" style="min-height: 44px; border: 1.5px solid #8E1B16; border-radius: 999px; background: #FBF7EE; color: #8E1B16; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; padding: 0 14px">Cancelar</button></sc-if>
-</span></div>
-</sc-for>
-</div>
-</div>
-
-<sc-if value="{{temZap}}" hint-placeholder-val="{{false}}">
-<div style="background: #FBF7EE; border: 1.5px solid #3F5A2E; border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px; max-width: 640px">
-<span style="font-weight: 700; font-size: 15px">O WhatsApp Business do café abre na conversa com {{zapNome}}, com a mensagem pronta:</span>
-<div style="align-self: flex-start; background: #D5E8C8; border-radius: 4px 14px 14px 14px; padding: 10px 14px; font-size: 14px">{{zapTexto}}</div>
-<span style="font-size: 13px; color: #55463A">A atendente só toca em enviar. Sem custo por mensagem.</span>
-</div>
-</sc-if>
-<p style="margin: 0; font-size: 13px; color: #55463A">Painel ilustrativo, com dados de exemplo. Os pedidos feitos no formulário acima aparecem aqui.</p>
-</div>
-</section>
 
 <footer class="tx" style="background-color: #2B2118; color: #E9DFCB">
 <div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: 56px clamp(20px, 5vw, 72px) 28px; display: flex; flex-direction: column; gap: 36px">
@@ -313,6 +270,13 @@ Fale com o Bosquinho
 </x-dc>
 <script>
 
+
+const fone10 = (v) => v.replace(/\D/g, '');
+const mask = (v) => { const d = fone10(v).slice(0, 11); if (d.length <= 2) { return d; } if (d.length <= 7) { return '(' + d.slice(0, 2) + ') ' + d.slice(2); } return '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4); };
+const lsGet = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+const lsSet = (k, v) => { try { if (v) { localStorage.setItem(k, v); } else { localStorage.removeItem(k); } } catch (e) { } };
+const chamar = (url, body) => fetch(url, body === undefined ? { cache: 'no-store' } : { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'fetch' }, body: JSON.stringify(body) }).then((r) => r.json().then((j) => { if (!r.ok) { throw new Error(j.erro || 'Algo deu errado. Tente de novo.'); } return j; }));
+
 class Component extends DCLogic {
 constructor(props) {
 super(props);
@@ -320,22 +284,21 @@ const sem = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 const mes = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const base = new Date();
 const dias = [];
-for (let i = 1; dias.length < 8 && i < 40; i++) {
+for (let i = 0; dias.length < 8 && i < 40; i++) {
 const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
 const w = d.getDay();
 if (w === 1 || w === 2) { continue; }
-dias.push({ w: w, sem: sem[w], num: d.getDate(), mes: mes[d.getMonth()], lbl: sem[w] + ' ' + String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') });
+const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+dias.push({ w: w, iso: iso, sem: sem[w], num: d.getDate(), mes: mes[d.getMonth()], lbl: sem[w] + ' ' + String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') });
 }
-const sab = (dias.find((d) => d.w === 6) || dias[0]).lbl;
-const dom = (dias.find((d) => d.w === 0) || dias[1]).lbl;
 this.state = { open: false, msgs: [{ bot: true, text: 'Oi! Eu sou o Bosquinho, assistente virtual do Café do Bosque Maria\u0027s. Sobre o que você quer saber?' }],
-dias: dias, dia: -1, hora: '', pessoas: 2, nome: '', fone: '', obs: '', erro: '', meuId: 0, proximo: 105, filtro: 'todas', zap: null,
-reservas: [
-{ id: 1, cod: 'R 101', nome: 'Família Souza', fone: '(19) 90000-0001', pessoas: 6, dia: sab, hora: '09:00', obs: 'Aniversário de 8 anos', status: 'confirmada' },
-{ id: 2, cod: 'R 102', nome: 'Ana Paula', fone: '(19) 90000-0002', pessoas: 4, dia: sab, hora: '10:30', obs: '', status: 'pendente' },
-{ id: 3, cod: 'R 103', nome: 'Carlos e Beatriz', fone: '(19) 90000-0003', pessoas: 2, dia: dom, hora: '08:30', obs: 'Cadeirinha de bebê', status: 'pendente' },
-{ id: 4, cod: 'R 104', nome: 'Marcos', fone: '(19) 90000-0004', pessoas: 8, dia: dom, hora: '11:00', obs: '', status: 'confirmada' }
-] };
+dias: dias, dia: -1, hora: '', pessoas: 2, nome: '', fone: '', obs: '', erro: '', enviando: false, token: lsGet('cdb_res'), meu: null };
+setTimeout(() => { this.atualizar(); setInterval(() => this.atualizar(), 8000); }, 0);
+}
+atualizar() {
+const s = this.state;
+if (!s.token) { return; }
+chamar('api/reservas.php?a=meu&token=' + encodeURIComponent(s.token)).then((m) => this.setState({ meu: m })).catch((e) => { if (/n.o encontrada/i.test(e.message)) { lsSet('cdb_res', ''); this.setState({ token: '', meu: null }); } });
 }
 renderVals() {
 const s = this.state;
@@ -354,23 +317,17 @@ const pad = (n) => String(n).padStart(2, '0');
 const chip = (on) => 'min-height: 44px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; border: 1.5px solid ' + (on ? '#3F5A2E' : '#B9A88A') + '; background: ' + (on ? '#3F5A2E' : '#FBF7EE') + '; color: ' + (on ? '#F6EFE2' : '#2F4522');
 const diaSel = s.dia >= 0 ? s.dias[s.dia] : null;
 const horasDe = (w) => { const a = []; const ini = (w === 6 || w === 0) ? 480 : 540; const fim = w === 0 ? 720 : (w === 6 ? 990 : 960); for (let m = ini; m <= fim; m += 30) { a.push(pad(Math.floor(m / 60)) + ':' + pad(m % 60)); } return a; };
-const meu = s.reservas.find((r) => r.id === s.meuId);
-const fone10 = (v) => v.replace(/\D/g, '');
-const mask = (v) => { const d = fone10(v).slice(0, 11); if (d.length <= 2) { return d; } if (d.length <= 7) { return '(' + d.slice(0, 2) + ') ' + d.slice(2); } return '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4); };
-const upd = (id, patch) => this.setState({ reservas: s.reservas.map((r) => r.id === id ? Object.assign({}, r, patch) : r) });
-const msgConf = (r) => 'Oi, ' + r.nome.split(' ')[0] + '! Sua reserva no Café do Bosque Maria\u0027s está confirmada: ' + r.dia + ', às ' + r.hora + ', para ' + r.pessoas + ' pessoa(s). Qualquer imprevisto, é só avisar por aqui. Esperamos você!';
-const msgNao = (r) => 'Oi, ' + r.nome.split(' ')[0] + '! Infelizmente não conseguimos confirmar ' + r.dia + ' às ' + r.hora + '. Podemos tentar outro horário? Responda por aqui e a gente combina.';
-const visiveis = s.reservas.filter((r) => s.filtro === 'todas' || (s.filtro === 'pendentes' && r.status === 'pendente') || (s.filtro === 'confirmadas' && r.status === 'confirmada'));
-const badge = (st) => 'display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 12px; ' + (st === 'confirmada' ? 'background: #DDE9D0; color: #2F4522' : st === 'pendente' ? 'background: #F6E4B8; color: #6B4E0A' : 'background: #F0D9D5; color: #8E1B16');
-const nomes = { confirmada: 'Confirmada', pendente: 'Aguardando', cancelada: 'Cancelada' };
-const nPend = s.reservas.filter((r) => r.status === 'pendente').length;
-const confs = s.reservas.filter((r) => r.status === 'confirmada');
+const meu = s.meu;
+const lblData = (iso) => { const p = iso.split('-'); const d = new Date(+p[0], +p[1] - 1, +p[2]); return ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][d.getDay()] + ' ' + p[2] + '/' + p[1]; };
+const msgConf = (r) => 'Oi, ' + r.nome.split(' ')[0] + '! Sua reserva no Café do Bosque Maria\u0027s está confirmada: ' + lblData(r.data) + ', às ' + r.hora + ', para ' + r.pessoas + ' pessoa(s). Qualquer imprevisto, é só avisar por aqui. Esperamos você!';
+const msgNao = (r) => 'Oi, ' + r.nome.split(' ')[0] + '! Infelizmente não conseguimos confirmar ' + lblData(r.data) + ' às ' + r.hora + '. Podemos tentar outro horário? Responda por aqui e a gente combina.';
+const sttu = meu ? meu.status : '';
 return {
 open: s.open,
 toggle: () => this.setState({ open: !s.open }),
 msgs: s.msgs.slice().reverse(),
 opts: topics.map((t) => ({ label: t.label, pick: () => this.setState({ msgs: s.msgs.concat([{ user: true, text: t.label }, { bot: true, text: t.text, hasLink: true, href: t.href, linkLabel: t.linkLabel }]) }) })),
-isForm: !meu, isPend: !!meu && meu.status === 'pendente', isConf: !!meu && meu.status === 'confirmada', isCanc: !!meu && meu.status === 'cancelada',
+isForm: !meu, isPend: sttu === 'pendente', isConf: sttu === 'confirmada', isCanc: sttu === 'cancelada' || sttu === 'sem_vaga',
 dias: s.dias.map((d, i) => ({ sem: d.sem, num: d.num, mes: d.mes, lbl: d.lbl, estilo: 'display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 72px; min-height: 76px; padding: 8px 10px; border-radius: 16px; font-family: inherit; cursor: pointer; border: 1.5px solid ' + (s.dia === i ? '#3F5A2E' : '#B9A88A') + '; background: ' + (s.dia === i ? '#3F5A2E' : '#FBF7EE') + '; color: ' + (s.dia === i ? '#F6EFE2' : '#2B2118'), pick: () => this.setState({ dia: i, hora: '', erro: '' }) })),
 semDia: !diaSel,
 horas: diaSel ? horasDe(diaSel.w).map((h) => ({ txt: h, estilo: chip(s.hora === h), pick: () => this.setState({ hora: h, erro: '' }) })) : [],
@@ -381,26 +338,24 @@ setObs: (e) => this.setState({ obs: e.target.value }),
 menos: () => this.setState({ pessoas: Math.max(1, s.pessoas - 1) }),
 mais: () => this.setState({ pessoas: Math.min(30, s.pessoas + 1) }),
 pedir: () => {
+if (s.enviando) { return; }
 if (!diaSel) { this.setState({ erro: 'Escolha o dia da sua reserva.' }); return; }
 if (!s.hora) { this.setState({ erro: 'Escolha o horário.' }); return; }
 if (!s.nome.trim()) { this.setState({ erro: 'Digite o seu nome.' }); return; }
 if (fone10(s.fone).length < 10) { this.setState({ erro: 'Digite o seu WhatsApp com DDD, para a equipe confirmar com você.' }); return; }
-const nova = { id: Date.now(), cod: 'R ' + s.proximo, nome: s.nome.trim(), fone: s.fone, pessoas: s.pessoas, dia: diaSel.lbl, hora: s.hora, obs: s.obs.trim(), status: 'pendente' };
-this.setState({ reservas: [nova].concat(s.reservas), meuId: nova.id, proximo: s.proximo + 1, erro: '', zap: null });
+this.setState({ enviando: true, erro: '' });
+chamar('api/reservas.php?a=criar', { data: diaSel.iso, hora: s.hora, pessoas: s.pessoas, nome: s.nome.trim(), fone: s.fone, obs: s.obs.trim() }).then((m) => {
+lsSet('cdb_res', m.token);
+this.setState({ token: m.token, meu: m, enviando: false });
+}).catch((e) => this.setState({ enviando: false, erro: e.message }));
 },
-reiniciar: () => this.setState({ meuId: 0, dia: -1, hora: '', pessoas: 2, nome: '', fone: '', obs: '', erro: '' }),
-meuNome: meu ? meu.nome.split(' ')[0] : '', meuDia: meu ? meu.dia : '', meuHora: meu ? meu.hora : '', meuPessoas: meu ? meu.pessoas : '', meuCod: meu ? meu.cod : '',
-meuMsg: meu ? (meu.status === 'confirmada' ? msgConf(meu) : msgNao(meu)) : '',
-nPend: nPend, nConf: confs.length, pConf: confs.reduce((a, r) => a + r.pessoas, 0),
-filtros: [['todas', 'Todas'], ['pendentes', 'Aguardando'], ['confirmadas', 'Confirmadas']].map((f) => ({ txt: f[1], estilo: chip(s.filtro === f[0]), pick: () => this.setState({ filtro: f[0] }) })),
-linhas: visiveis.map((r) => ({ quando: r.dia + ' · ' + r.hora, nome: r.nome, fone: r.fone, pessoas: r.pessoas, obs: r.obs || '—', badge: badge(r.status), statusTxt: nomes[r.status], isPend: r.status === 'pendente', isConf: r.status === 'confirmada',
-confirmar: () => { upd(r.id, { status: 'confirmada' }); this.setState({ zap: { nome: r.nome, texto: msgConf(r) } }); },
-semVaga: () => { upd(r.id, { status: 'cancelada' }); this.setState({ zap: { nome: r.nome, texto: msgNao(r) } }); },
-cancelar: () => { upd(r.id, { status: 'cancelada' }); this.setState({ zap: { nome: r.nome, texto: msgNao(r) } }); } })),
-temZap: !!s.zap, zapNome: s.zap ? s.zap.nome : '', zapTexto: s.zap ? s.zap.texto : ''
+reiniciar: () => { lsSet('cdb_res', ''); this.setState({ token: '', meu: null, dia: -1, hora: '', pessoas: 2, nome: '', fone: '', obs: '', erro: '' }); },
+meuNome: meu ? meu.nome.split(' ')[0] : '', meuDia: meu ? lblData(meu.data) : '', meuHora: meu ? meu.hora : '', meuPessoas: meu ? meu.pessoas : '', meuCod: meu ? meu.cod : '',
+meuMsg: meu ? (sttu === 'confirmada' ? msgConf(meu) : msgNao(meu)) : ''
 };
 }
 }
+
 
 DCLogic.mount(Component);
 </script>

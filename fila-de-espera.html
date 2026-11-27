@@ -67,13 +67,13 @@ a.card:hover{border-color:#A3211B;color:#2B2118}
 <div style="align-self: flex-start; background: #FBF7EE; border: 2px solid #3F5A2E; border-radius: 18px; padding: 24px 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; max-width: 300px; box-shadow: 0 10px 30px rgba(43,33,24,.12)">
 <img src="img/logo2.png" alt="Logo Café do Bosque Maria's" style="height: 70px; width: auto; display: block">
 <div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 26px; line-height: 1.1">Entre na fila por aqui</div>
-<img src="img/qr.png" alt="QR Code de demonstração da fila digital" style="width: 180px; height: 180px; display: block; border-radius: 8px">
-<div style="font-size: 13px; color: #55463A">Placa para a entrada e para as mesas de espera. QR Code ilustrativo.</div>
+<img src="img/qr.png" alt="QR Code da fila digital" style="width: 180px; height: 180px; display: block; border-radius: 8px">
+<div style="font-size: 13px; color: #55463A">Aponte a câmera do celular para o QR Code.</div>
 </div>
 </div>
 
 <div style="flex: 0 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; margin: 0 auto">
-<span style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #8E1B16; font-weight: 700">Demonstração: experimente</span>
+<span style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #8E1B16; font-weight: 700">Entre na fila pelo celular</span>
 <div style="width: 100%; max-width: 380px; box-sizing: border-box; border: 10px solid #2B2118; border-radius: 40px; background: #FBF7EE; min-height: 640px; padding: 26px 22px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 24px 60px rgba(43,33,24,.25)">
 <div style="display: flex; align-items: center; gap: 10px">
 <img src="img/logo2.png" alt="" aria-hidden="true" style="height: 44px; width: auto; display: block">
@@ -121,7 +121,6 @@ a.card:hover{border-color:#A3211B;color:#2B2118}
 <div style="display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: #55463A"><span style="width: 8px; height: 8px; border-radius: 50%; background: #3F5A2E; display: inline-block"></span>Atualizado ao vivo</div>
 <p style="margin: 0; font-size: 14px; color: #55463A">Pode passear pelo bosque ou conhecer a vitrine da padaria. Quando a mesa estiver pronta, nossa equipe chama você pelo WhatsApp.</p>
 <button type="button" onClick="{{sair}}" style="margin-top: auto; min-height: 48px; border: 1.5px solid #2B2118; border-radius: 999px; background: #FBF7EE; color: #2B2118; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Sair da fila</button>
-<span style="font-size: 12px; color: #8E1B16; text-align: center">Demonstração: role a página até o painel da recepção e toque em "Chamar mesa" na sua linha.</span>
 </div>
 </sc-if>
 
@@ -156,54 +155,7 @@ a.card:hover{border-color:#A3211B;color:#2B2118}
 </div>
 </section>
 
-<section class="tx" style="background-color: #F1E7D2">
-<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: clamp(48px, 7vw, 88px) clamp(20px, 5vw, 72px); display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 8px; max-width: 700px">
-<span style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #8E1B16; font-weight: 700">Para a equipe</span>
-<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(32px, 4vw, 48px); line-height: 1.1">Painel da recepção</h2>
-<p style="margin: 0; font-size: 17px; color: #55463A">A fila inteira em uma tela, no celular ou tablet da recepção. Quem entra pelo QR Code aparece aqui na hora, e quem chega sem celular a atendente adiciona na mão.</p>
-</div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 14px">
-<div style="flex: 1 1 150px; background: #FBF7EE; border-radius: 16px; padding: 16px 20px"><div style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #55463A; font-weight: 700">Grupos na fila</div><div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 40px; line-height: 1.1; color: #8E1B16">{{nFila}}</div></div>
-<div style="flex: 1 1 150px; background: #FBF7EE; border-radius: 16px; padding: 16px 20px"><div style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #55463A; font-weight: 700">Pessoas esperando</div><div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 40px; line-height: 1.1">{{nPessoas}}</div></div>
-<div style="flex: 1 1 150px; background: #FBF7EE; border-radius: 16px; padding: 16px 20px"><div style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #55463A; font-weight: 700">Espera para quem chega</div><div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 40px; line-height: 1.1; color: #3F5A2E">{{espNova}}</div></div>
-</div>
-
-<div style="background: #FBF7EE; border-radius: 16px; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end">
-<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="w-nome" style="font-size: 13px; font-weight: 700">Chegou sem celular? Adicione na mão</label><input id="w-nome" type="text" value="{{wNome}}" onChange="{{setWNome}}" placeholder="Nome do cliente" autocomplete="off" style="min-height: 44px; box-sizing: border-box; border: 1.5px solid #B9A88A; border-radius: 12px; padding: 8px 14px; font-family: inherit; font-size: 15px; background: #FFFFFF; color: #2B2118"></div>
-<div style="display: flex; align-items: center; gap: 10px">
-<button type="button" aria-label="Diminuir" onClick="{{wMenos}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #3F5A2E; background: #FBF7EE; color: #2F4522; font-size: 22px; font-family: inherit; cursor: pointer">−</button>
-<span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 28px; min-width: 34px; text-align: center">{{wPessoas}}</span>
-<button type="button" aria-label="Aumentar" onClick="{{wMais}}" style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #3F5A2E; background: #FBF7EE; color: #2F4522; font-size: 22px; font-family: inherit; cursor: pointer">+</button>
-</div>
-<button type="button" onClick="{{adicionar}}" style="min-height: 44px; border: 0; border-radius: 999px; background: #A3211B; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; padding: 0 22px">Adicionar à fila</button>
-</div>
-
-<div style="background: #FBF7EE; border-radius: 16px; padding: 8px 24px; overflow-x: auto">
-<div style="min-width: 700px; display: flex; flex-direction: column">
-<div style="display: grid; grid-template-columns: 90px 1.4fr 90px 1fr 230px; gap: 12px; padding: 14px 0; border-bottom: 1.5px solid #B9A88A; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #55463A; font-weight: 700"><span>Senha</span><span>Nome</span><span>Pessoas</span><span>Esperando há</span><span>Ação</span></div>
-<sc-for list="{{linhas}}" as="l" hint-placeholder-count="4">
-<div style="{{l.estilo}}"><span style="font-weight: 700">{{l.senha}}</span><span>{{l.nome}}<span style="font-size: 12px; color: #8E1B16; font-weight: 700">{{l.tag}}</span></span><span>{{l.pessoas}}</span><span>{{l.espera}}</span>
-<span style="display: flex; flex-wrap: wrap; gap: 8px">
-<sc-if value="{{l.isAg}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{l.chamar}}" style="min-height: 44px; border: 0; border-radius: 999px; background: #3F5A2E; color: #F6EFE2; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; padding: 0 18px">Chamar mesa</button></sc-if>
-<sc-if value="{{l.isCh}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{l.sentou}}" style="min-height: 44px; border: 0; border-radius: 999px; background: #3F5A2E; color: #F6EFE2; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; padding: 0 16px">Sentou</button><button type="button" onClick="{{l.naoVeio}}" style="min-height: 44px; border: 1.5px solid #8E1B16; border-radius: 999px; background: #FBF7EE; color: #8E1B16; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; padding: 0 14px">Não veio</button></sc-if>
-</span></div>
-</sc-for>
-<sc-if value="{{filaVazia}}" hint-placeholder-val="{{false}}"><div style="padding: 24px 0; font-size: 15px; color: #55463A">Ninguém na fila agora. Quando alguém entrar pelo QR Code, aparece aqui.</div></sc-if>
-</div>
-</div>
-
-<sc-if value="{{temChamada}}" hint-placeholder-val="{{false}}">
-<div style="background: #FBF7EE; border: 1.5px solid #3F5A2E; border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px; max-width: 640px">
-<span style="font-weight: 700; font-size: 15px">O WhatsApp Business do café abre na conversa de {{chamadaNome}}, com a mensagem pronta:</span>
-<div style="align-self: flex-start; background: #D5E8C8; border-radius: 4px 14px 14px 14px; padding: 10px 14px; font-size: 14px">Oi, {{chamadaNome}}! Sua mesa no Café do Bosque Maria's está pronta. Sua senha é {{chamadaSenha}}. Esperamos você na recepção.</div>
-<span style="font-size: 13px; color: #55463A">A atendente só toca em enviar. Sem custo por mensagem.</span>
-</div>
-</sc-if>
-<p style="margin: 0; font-size: 13px; color: #55463A">Painel ilustrativo, com dados de exemplo. Quem entra na fila na demonstração aparece aqui, destacado.</p>
-</div>
-</section>
 
 <footer class="tx" style="background-color: #2B2118; color: #E9DFCB">
 <div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: 56px clamp(20px, 5vw, 72px) 28px; display: flex; flex-direction: column; gap: 36px">
@@ -290,17 +242,27 @@ Fale com o Bosquinho
 </x-dc>
 <script>
 
+
+const fone10 = (v) => v.replace(/\D/g, '');
+const mask = (v) => { const d = fone10(v).slice(0, 11); if (d.length <= 2) { return d; } if (d.length <= 7) { return '(' + d.slice(0, 2) + ') ' + d.slice(2); } return '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4); };
+const lsGet = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+const lsSet = (k, v) => { try { if (v) { localStorage.setItem(k, v); } else { localStorage.removeItem(k); } } catch (e) { } };
+const chamar = (url, body) => fetch(url, body === undefined ? { cache: 'no-store' } : { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'fetch' }, body: JSON.stringify(body) }).then((r) => r.json().then((j) => { if (!r.ok) { throw new Error(j.erro || 'Algo deu errado. Tente de novo.'); } return j; }));
+
 class Component extends DCLogic {
 constructor(props) {
 super(props);
 this.state = { open: false, msgs: [{ bot: true, text: 'Oi! Eu sou o Bosquinho, assistente virtual do Café do Bosque Maria\u0027s. Sobre o que você quer saber?' }],
-nome: '', fone: '', pessoas: 2, erro: '', meuId: 0, proximo: 28, wNome: '', wPessoas: 2, chamadaId: 0,
-fila: [
-{ id: 1, senha: 'M 24', nome: 'Fernanda', pessoas: 4, min: 18, status: 'aguardando' },
-{ id: 2, senha: 'M 25', nome: 'Rafael', pessoas: 2, min: 14, status: 'aguardando' },
-{ id: 3, senha: 'M 26', nome: 'Família Lima', pessoas: 6, min: 9, status: 'aguardando' },
-{ id: 4, senha: 'M 27', nome: 'Juliana', pessoas: 2, min: 2, status: 'aguardando' }
-] };
+nome: '', fone: '', pessoas: 2, erro: '', enviando: false, token: lsGet('cdb_fila'), meu: null, ultimoStatus: '' };
+setTimeout(() => { this.atualizar(); setInterval(() => this.atualizar(), 5000); }, 0);
+}
+atualizar() {
+const s = this.state;
+if (!s.token) { return; }
+chamar('api/fila.php?a=meu&token=' + encodeURIComponent(s.token)).then((m) => {
+if (m.status === 'chamado' && this.state.ultimoStatus !== 'chamado') { try { if (navigator.vibrate) { navigator.vibrate([300, 150, 300]); } } catch (e) { } }
+this.setState({ meu: m, ultimoStatus: m.status });
+}).catch((e) => { if (/n.o encontrada/i.test(e.message)) { lsSet('cdb_fila', ''); this.setState({ token: '', meu: null }); } });
 }
 renderVals() {
 const s = this.state;
@@ -315,17 +277,8 @@ const topics = [
 { label: 'Encomendas', text: 'Para encomendas dos nossos produtos, pedimos dois dias úteis de antecedência. Você combina tudo com a equipe pelo WhatsApp.', href: 'https://wa.me/message/5DKFRZGZQELSH1', linkLabel: 'Fazer encomenda no WhatsApp' },
 { label: 'Falar com uma pessoa', text: 'Claro! A nossa equipe atende você pelo WhatsApp.', href: 'https://wa.me/message/5DKFRZGZQELSH1', linkLabel: 'Abrir o WhatsApp' }
 ];
-const fone10 = (v) => v.replace(/\D/g, '');
-const mask = (v) => { const d = fone10(v).slice(0, 11); if (d.length <= 2) { return d; } if (d.length <= 7) { return '(' + d.slice(0, 2) + ') ' + d.slice(2); } return '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4); };
-const aguard = s.fila.filter((r) => r.status === 'aguardando');
-const meu = s.fila.find((r) => r.id === s.meuId);
-const upd = (id, patch) => this.setState({ fila: s.fila.map((r) => r.id === id ? Object.assign({}, r, patch) : r) });
-const novo = (nome, pessoas, fone) => ({ id: Date.now(), senha: 'M ' + s.proximo, nome: nome, pessoas: pessoas, fone: fone || '', min: 0, status: 'aguardando' });
-const pos = meu ? aguard.findIndex((r) => r.id === meu.id) + 1 : 0;
-const aFrente = Math.max(0, pos - 1);
+const meu = s.meu;
 const st = meu ? meu.status : '';
-const visiveis = s.fila.filter((r) => r.status === 'aguardando' || r.status === 'chamado');
-const cham = s.fila.find((r) => r.id === s.chamadaId);
 return {
 open: s.open,
 toggle: () => this.setState({ open: !s.open }),
@@ -338,34 +291,24 @@ setFone: (e) => this.setState({ fone: mask(e.target.value), erro: '' }),
 menos: () => this.setState({ pessoas: Math.max(1, s.pessoas - 1) }),
 mais: () => this.setState({ pessoas: Math.min(20, s.pessoas + 1) }),
 entrar: () => {
+if (s.enviando) { return; }
 if (!s.nome.trim()) { this.setState({ erro: 'Digite seu nome para entrar na fila.' }); return; }
 if (fone10(s.fone).length < 10) { this.setState({ erro: 'Digite o seu WhatsApp com DDD, para a gente chamar você.' }); return; }
-const r = novo(s.nome.trim(), s.pessoas, s.fone);
-this.setState({ fila: s.fila.concat([r]), meuId: r.id, proximo: s.proximo + 1, erro: '' });
+this.setState({ enviando: true, erro: '' });
+chamar('api/fila.php?a=entrar', { nome: s.nome.trim(), fone: s.fone, pessoas: s.pessoas }).then((m) => {
+lsSet('cdb_fila', m.token);
+this.setState({ token: m.token, meu: m, ultimoStatus: m.status, enviando: false });
+}).catch((e) => this.setState({ enviando: false, erro: e.message }));
 },
-sair: () => upd(s.meuId, { status: 'saiu' }),
-reiniciar: () => this.setState({ meuId: 0, nome: '', fone: '', pessoas: 2, erro: '' }),
+sair: () => { chamar('api/fila.php?a=sair', { token: s.token }).then(() => this.atualizar()).catch(() => { }); },
+reiniciar: () => { lsSet('cdb_fila', ''); this.setState({ token: '', meu: null, nome: '', fone: '', pessoas: 2, erro: '', ultimoStatus: '' }); },
 nome1: meu ? meu.nome.split(' ')[0] : '', senha: meu ? meu.senha : '', meuPessoas: meu ? meu.pessoas : '',
-posicao: pos, esperaEst: pos <= 1 ? '~5 min' : '~' + (pos * 5) + ' min',
-frente: aFrente === 0 ? 'Você é o próximo!' : (aFrente === 1 ? '1 grupo na sua frente' : aFrente + ' grupos na sua frente'),
-nFila: aguard.length, nPessoas: aguard.reduce((a, r) => a + r.pessoas, 0), espNova: aguard.length === 0 ? 'sem espera' : '~' + ((aguard.length + 1) * 5) + ' min',
-wNome: s.wNome, wPessoas: s.wPessoas,
-setWNome: (e) => this.setState({ wNome: e.target.value }),
-wMenos: () => this.setState({ wPessoas: Math.max(1, s.wPessoas - 1) }),
-wMais: () => this.setState({ wPessoas: Math.min(20, s.wPessoas + 1) }),
-adicionar: () => { if (!s.wNome.trim()) { return; } const r = novo(s.wNome.trim(), s.wPessoas, ''); this.setState({ fila: s.fila.concat([r]), proximo: s.proximo + 1, wNome: '', wPessoas: 2 }); },
-filaVazia: visiveis.length === 0,
-linhas: visiveis.map((r) => ({
-estilo: 'display: grid; grid-template-columns: 90px 1.4fr 90px 1fr 230px; gap: 12px; padding: 12px 0; border-bottom: 1px solid #E6DAC3; align-items: center; font-size: 15px' + (r.id === s.meuId ? '; background: #F6EFD9' : ''),
-senha: r.senha, nome: r.nome, tag: r.id === s.meuId ? '  · você (demo)' : '', pessoas: r.pessoas, espera: r.min === 0 ? 'agora' : r.min + ' min',
-isAg: r.status === 'aguardando', isCh: r.status === 'chamado',
-chamar: () => { upd(r.id, { status: 'chamado' }); this.setState({ chamadaId: r.id }); },
-sentou: () => upd(r.id, { status: 'sentou' }),
-naoVeio: () => upd(r.id, { status: 'naoveio' }) })),
-temChamada: !!cham, chamadaNome: cham ? cham.nome.split(' ')[0] : '', chamadaSenha: cham ? cham.senha : ''
+posicao: meu ? meu.posicao : 0, esperaEst: meu ? (meu.posicao <= 1 ? '~5 min' : '~' + meu.espera + ' min') : '',
+frente: meu ? (meu.aFrente === 0 ? 'Você é o próximo!' : (meu.aFrente === 1 ? '1 grupo na sua frente' : meu.aFrente + ' grupos na sua frente')) : ''
 };
 }
 }
+
 
 DCLogic.mount(Component);
 </script>

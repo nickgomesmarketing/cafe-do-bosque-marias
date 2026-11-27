@@ -1,0 +1,78 @@
+<?php
+declare(strict_types=1);
+
+$cfgFile = __DIR__ . '/config.php';
+if (!is_file($cfgFile)) { responder(['erro' => 'Servidor ainda não configurado.'], 500); }
+$CFG = require $cfgFile;
+date_default_timezone_set($CFG['timezone'] ?? 'America/Sao_Paulo');
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+
+function responder($dados, int $codigo = 200): void {
+    if (!headers_sent()) { http_response_code($codigo); header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store'); }
+    echo json_encode($dados, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+function erro(string $msg, int $codigo = 400): void { responder(['erro' => $msg], $codigo); }
+
+function db(): PDO {
+    static $pdo = null;
+    global $CFG;
+    if ($pdo) { return $pdo; }
+    try {
+        $pdo = new PDO($CFG['db_dsn'], $CFG['db_user'] ?? null, $CFG['db_pass'] ?? null, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        ]);
+    } catch (Throwable $e) { erro('Banco de dados indisponível.', 503); }
+    $mysql = strpos($CFG['db_dsn'], 'mysql') === 0;
+    $pk = $mysql ? 'INT AUTO_INCREMENT PRIMARY KEY' : 'INTEGER PRIMARY KEY AUTOINCREMENT';
+    $pdo->exec("CREATE TABLE IF NOT EXISTS fila (
+        id $pk, dia CHAR(10) NOT NULL, n INT NOT NULL, token CHAR(32) NOT NULL,
+        nome VARCHAR(80) NOT NULL, fone VARCHAR(20) NOT NULL DEFAULT '', pessoas INT NOT NULL,
+        status VARCHAR(12) NOT NULL DEFAULT 'aguardando', origem VARCHAR(8) NOT NULL DEFAULT 'qr',
+        ip VARCHAR(45) NOT NULL DEFAULT '', criado INT NOT NULL, chamado INT NULL, atualizado INT NOT NULL,
+        UNIQUE (dia, n), UNIQUE (token))");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS reservas (
+        id $pk, token CHAR(32) NOT NULL, nome VARCHAR(80) NOT NULL, fone VARCHAR(20) NOT NULL,
+        pessoas INT NOT NULL, data CHAR(10) NOT NULL, hora CHAR(5) NOT NULL, obs VARCHAR(300) NOT NULL DEFAULT '',
+        status VARCHAR(12) NOT NULL DEFAULT 'pendente', ip VARCHAR(45) NOT NULL DEFAULT '',
+        criado INT NOT NULL, atualizado INT NOT NULL, UNIQUE (token))");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS falhas_login (id $pk, ip VARCHAR(45) NOT NULL, ts INT NOT NULL)");
+    return $pdo;
+}
+
+function entrada(): array {
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') { return []; }
+    $j = json_decode((string)file_get_contents('php://input'), true);
+    return is_array($j) ? $j : [];
+}
+function exigir_post(): void {
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { erro('Método não permitido.', 405); }
+    if (($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') !== 'fetch') { erro('Requisição inválida.', 400); }
+}
+function ip(): string { return substr((string)($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45); }
+function limpar_nome($v): string {
+    $v = trim(preg_replace('/\s+/u', ' ', strip_tags((string)$v)));
+    return mb_substr($v, 0, 80);
+}
+function so_digitos($v): string { return preg_replace('/\D/', '', (string)$v); }
+function fone_valido(string $d): bool { return strlen($d) === 10 || strlen($d) === 11; }
+function fone_fmt(string $d): string {
+    if ($d === '') { return ''; }
+    if (strlen($d) === 11) { return '(' . substr($d, 0, 2) . ') ' . substr($d, 2, 5) . '-' . substr($d, 7); }
+    if (strlen($d) === 10) { return '(' . substr($d, 0, 2) . ') ' . substr($d, 2, 4) . '-' . substr($d, 6); }
+    return $d;
+}
+function token(): string { return bin2hex(random_bytes(16)); }
+function hoje(): string { return date('Y-m-d'); }
+
+function sessao(): void {
+    if (session_status() === PHP_SESSION_ACTIVE) { return; }
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => $https, 'httponly' => true, 'samesite' => 'Lax']);
+    session_name('cdb_equipe');
+    session_start();
+}
+function equipe_logada(): bool { sessao(); return !empty($_SESSION['equipe']) && $_SESSION['equipe'] > time() - 12 * 3600; }
+function exigir_equipe(): void { if (!equipe_logada()) { erro('Faça login para continuar.', 401); } }

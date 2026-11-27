@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel da equipe · Café do Bosque Maria's</title>
+<link rel="icon" href="img/logo2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{--bg:#FBF7EE;--card:#fff;--line:#E6DAC3;--ink:#2B2118;--mute:#55463A;--green:#3F5A2E;--red:#A3211B;--sand:#F1E7D2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Mulish',Arial,sans-serif;font-size:16px}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--ink);color:#FBF7EE;position:sticky;top:0;z-index:5}
+header img{height:36px}
+header h1{font:700 20px 'Cormorant Garamond',serif;margin:0;flex:1}
+header button{background:none;border:1px solid #8a7a66;color:#FBF7EE;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+main{max-width:1000px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tab{flex:1;min-height:48px;border-radius:999px;border:1.5px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:16px;font-family:inherit;cursor:pointer}
+.tab.on{background:var(--green);color:#F6EFE2}
+.tab .n{background:var(--red);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;margin-left:6px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.stat{flex:1 1 130px;background:var(--sand);border-radius:14px;padding:12px 16px}
+.stat b{display:block;font:700 28px 'Cormorant Garamond',serif;line-height:1.1}
+.stat span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.card.chamado{border-color:var(--green);background:#F3F8EC}
+.senha{font:700 30px 'Cormorant Garamond',serif;min-width:64px}
+.info{flex:1 1 180px;min-width:0}
+.info .nm{font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.info .sub{font-size:14px;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;border-radius:999px;border:0;padding:0 18px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer;background:var(--green);color:#F6EFE2;text-decoration:none;display:inline-flex;align-items:center}
+.btn.out{background:var(--bg);border:1.5px solid var(--red);color:var(--red)}
+.btn.zap{background:#1f8f4e}
+.btn:disabled{opacity:.5}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px}
+.b-pendente{background:#F6E4B8;color:#6B4E0A}.b-confirmada{background:#DDE9D0;color:#2F4522}.b-sem_vaga,.b-cancelada{background:#F0D9D5;color:#8E1B16}
+.dia{font:700 22px 'Cormorant Garamond',serif;margin:20px 0 8px}
+.vazio{padding:28px 0;color:var(--mute);text-align:center}
+.filtros{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #B9A88A;background:var(--bg);font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+.chip.on{background:var(--green);border-color:var(--green);color:#F6EFE2}
+form.add{display:flex;flex-wrap:wrap;gap:8px;background:var(--sand);border-radius:16px;padding:12px;margin-bottom:14px;align-items:end}
+form.add label{font-size:12px;font-weight:700;display:flex;flex-direction:column;gap:4px}
+input{min-height:44px;border:1.5px solid #B9A88A;border-radius:12px;padding:8px 12px;font:inherit;background:#fff}
+#login{max-width:360px;margin:12vh auto;padding:24px;background:#fff;border:1.5px solid var(--line);border-radius:20px;display:flex;flex-direction:column;gap:14px;text-align:center}
+#login h2{font:600 30px 'Cormorant Garamond',serif;margin:0}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:18px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+</head>
+<body>
+<div id="login" hidden>
+  <img src="img/logo2.png" alt="" style="height:64px;margin:0 auto">
+  <h2>Painel da equipe</h2>
+  <input id="usuario" placeholder="Usuário" autocomplete="username" autocapitalize="none">
+  <input id="senha" type="password" placeholder="Senha da equipe" autocomplete="current-password">
+  <div class="err" id="lerr"></div>
+  <button class="btn" id="entrar" style="justify-content:center;min-height:48px">Entrar</button>
+</div>
+<div id="app" hidden>
+  <header><img src="img/logo2.png" alt=""><h1>Painel da equipe</h1><button id="som">🔔 Som: ligado</button><button id="sair">Sair</button></header>
+  <main>
+    <div class="tabs">
+      <button class="tab on" data-t="fila">Fila de espera<span class="n" id="nf" hidden></span></button>
+      <button class="tab" data-t="res">Reservas<span class="n" id="nr" hidden></span></button>
+    </div>
+    <section id="v-fila">
+      <div class="stats">
+        <div class="stat"><b id="s-g">0</b><span>Grupos esperando</span></div>
+        <div class="stat"><b id="s-p">0</b><span>Pessoas</span></div>
+        <div class="stat"><b id="s-e">0</b><span>Espera estimada (min)</span></div>
+        <div class="stat"><b id="s-s">0</b><span>Já sentaram hoje</span></div>
+      </div>
+      <form class="add" id="add">
+        <label>Chegou sem celular?<input id="a-nome" placeholder="Nome" maxlength="80" required></label>
+        <label>Pessoas<input id="a-pes" type="number" min="1" max="20" value="2" style="width:84px"></label>
+        <label>WhatsApp (opcional)<input id="a-fone" inputmode="tel" placeholder="(19) 9 0000-0000" style="width:170px"></label>
+        <button class="btn" type="submit">Adicionar à fila</button>
+      </form>
+      <div id="l-fila"></div>
+    </section>
+    <section id="v-res" hidden>
+      <div class="filtros" id="filtros"></div>
+      <div id="l-res"></div>
+    </section>
+    <p class="note">A tela atualiza sozinha a cada poucos segundos. Para avisar o cliente, toque em “Avisar no WhatsApp”: o WhatsApp abre com a mensagem pronta e você só toca em enviar.</p>
+  </main>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var ST={tab:'fila',filtro:'pend',fila:null,res:null,somOn:true,ids:null,pend:null};
+var MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],SEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+function api(a,body){
+  var o={credentials:'same-origin',headers:{'X-Requested-With':'fetch'}};
+  if(body!==undefined){o.method='POST';o.headers['Content-Type']='application/json';o.body=JSON.stringify(body);}
+  return fetch('api/equipe.php?a='+a,o).then(function(r){return r.json().then(function(j){if(r.status===401){mostrarLogin();throw new Error('401');}if(!r.ok){throw new Error(j.erro||'Erro');}return j;});});
+}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function fmtFone(d){d=String(d||'');if(d.length===11)return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);if(d.length===10)return '('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);return d;}
+function wa(fone,txt){return 'https://wa.me/55'+String(fone).replace(/\D/g,'')+'?text='+encodeURIComponent(txt);}
+function primeiro(n){return String(n).split(' ')[0];}
+function dataBr(iso){var p=iso.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);return SEM[d.getDay()]+', '+p[2]+'/'+p[1];}
+function beep(){if(!ST.somOn)return;try{var c=new (window.AudioContext||window.webkitAudioContext)();var o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.setValueAtTime(.18,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.5);o.start();o.stop(c.currentTime+.5);}catch(e){}}
+function mostrarLogin(){$('app').hidden=true;$('login').hidden=false;$('usuario').focus();}
+function mostrarApp(){$('login').hidden=true;$('app').hidden=false;atualizar();}
+$('entrar').onclick=function(){
+  $('lerr').textContent='';
+  api('login',{usuario:$('usuario').value,senha:$('senha').value}).then(function(){$('senha').value='';mostrarApp();}).catch(function(e){$('lerr').textContent=e.message==='401'?'Usuário ou senha incorretos.':e.message;});
+};
+$('senha').onkeydown=function(e){if(e.key==='Enter')$('entrar').click();};
+$('sair').onclick=function(){api('logout',{}).then(mostrarLogin);};
+$('som').onclick=function(){ST.somOn=!ST.somOn;$('som').textContent='🔔 Som: '+(ST.somOn?'ligado':'desligado');if(ST.somOn)beep();};
+document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){ST.tab=b.dataset.t;document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b);});$('v-fila').hidden=ST.tab!=='fila';$('v-res').hidden=ST.tab!=='res';};});
+function acao(a,id){return function(){api(a,{id:id}).then(atualizar).catch(function(e){alert(e.message);});};}
+
+function desenhaFila(){
+  var d=ST.fila;if(!d)return;
+  $('s-g').textContent=d.grupos;$('s-p').textContent=d.pessoas;$('s-e').textContent=d.espera;$('s-s').textContent=(d.hoje&&d.hoje.sentou)||0;
+  var n=d.grupos;$('nf').hidden=!n;$('nf').textContent=n;
+  var box=$('l-fila');box.textContent='';
+  if(!d.itens.length){box.appendChild(el('div','vazio','Ninguém na fila agora. Quem entrar pelo QR Code aparece aqui na hora.'));return;}
+  d.itens.forEach(function(r){
+    var c=el('div','card'+(r.status==='chamado'?' chamado':''));
+    c.appendChild(el('div','senha',r.senha));
+    var i=el('div','info');i.appendChild(el('div','nm',r.nome));
+    i.appendChild(el('div','sub',r.pessoas+(r.pessoas===1?' pessoa':' pessoas')+' · '+(r.min===0?'chegou agora':'há '+r.min+' min')+(r.origem==='balcao'?' · balcão':'')+(r.fone?' · '+fmtFone(r.fone):'')));
+    c.appendChild(i);
+    var a=el('div','acts');
+    if(r.status==='aguardando'){var b=el('button','btn','Chamar mesa');b.onclick=acao('fila_chamar',r.id);a.appendChild(b);}
+    else{
+      if(r.fone){var z=el('a','btn zap','Avisar no WhatsApp');z.target='_blank';z.rel='noopener';z.href=wa(r.fone,'Oi, '+primeiro(r.nome)+'! Sua mesa no Café do Bosque Maria\u0027s está pronta. Sua senha é '+r.senha+'. Esperamos você na recepção.');a.appendChild(z);}
+      var s=el('button','btn','Sentou');s.onclick=acao('fila_sentou',r.id);a.appendChild(s);
+      var nv=el('button','btn out','Não veio');nv.onclick=acao('fila_naoveio',r.id);a.appendChild(nv);
+    }
+    c.appendChild(a);box.appendChild(c);
+  });
+}
+var NOMES={pendente:'Aguardando',confirmada:'Confirmada',sem_vaga:'Sem vaga',cancelada:'Cancelada'};
+function desenhaRes(){
+  var d=ST.res;if(!d)return;
+  var pend=d.itens.filter(function(r){return r.status==='pendente';}).length;
+  $('nr').hidden=!pend;$('nr').textContent=pend;
+  var f=$('filtros');f.textContent='';
+  [['pend','Aguardando'],['conf','Confirmadas'],['todas','Todas']].forEach(function(x){var b=el('button','chip'+(ST.filtro===x[0]?' on':''),x[1]);b.onclick=function(){ST.filtro=x[0];desenhaRes();};f.appendChild(b);});
+  var lista=d.itens.filter(function(r){return ST.filtro==='todas'||(ST.filtro==='pend'&&r.status==='pendente')||(ST.filtro==='conf'&&r.status==='confirmada');});
+  var box=$('l-res');box.textContent='';
+  if(!lista.length){box.appendChild(el('div','vazio','Nenhuma reserva nesta lista.'));return;}
+  var ult='';
+  lista.forEach(function(r){
+    if(r.data!==ult){ult=r.data;box.appendChild(el('div','dia',dataBr(r.data)));}
+    var c=el('div','card');
+    c.appendChild(el('div','senha',r.hora));
+    var i=el('div','info');var nm=el('div','nm',r.nome+' · '+r.pessoas+(r.pessoas===1?' pessoa':' pessoas'));i.appendChild(nm);
+    i.appendChild(el('div','sub',r.cod+' · '+fmtFone(r.fone)+(r.obs?' · '+r.obs:'')));
+    var bd=el('span','badge b-'+r.status,NOMES[r.status]||r.status);bd.style.marginTop='6px';i.appendChild(bd);
+    c.appendChild(i);
+    var a=el('div','acts');
+    var dia=dataBr(r.data);
+    if(r.status==='pendente'){
+      var ok=el('button','btn','Confirmar');ok.onclick=acao('res_confirmar',r.id);a.appendChild(ok);
+      var no=el('button','btn out','Sem vaga');no.onclick=acao('res_semvaga',r.id);a.appendChild(no);
+    }else if(r.status==='confirmada'){
+      var z=el('a','btn zap','Avisar no WhatsApp');z.target='_blank';z.rel='noopener';z.href=wa(r.fone,'Oi, '+primeiro(r.nome)+'! Sua reserva no Café do Bosque Maria\u0027s está confirmada: '+dia+', às '+r.hora+', para '+r.pessoas+' pessoa(s). Qualquer imprevisto, é só avisar por aqui. Esperamos você!');a.appendChild(z);
+      var cn=el('button','btn out','Cancelar');cn.onclick=acao('res_cancelar',r.id);a.appendChild(cn);
+    }else if(r.status==='sem_vaga'){
+      var z2=el('a','btn zap','Avisar no WhatsApp');z2.target='_blank';z2.rel='noopener';z2.href=wa(r.fone,'Oi, '+primeiro(r.nome)+'! Infelizmente não conseguimos confirmar '+dia+' às '+r.hora+'. Podemos tentar outro horário? Responda por aqui e a gente combina.');a.appendChild(z2);
+    }
+    c.appendChild(a);box.appendChild(c);
+  });
+}
+function atualizar(){
+  if($('app').hidden)return;
+  api('fila').then(function(d){
+    var ids=d.itens.map(function(r){return r.id;});
+    if(ST.ids&&ids.some(function(x){return ST.ids.indexOf(x)<0;}))beep();
+    ST.ids=ids;ST.fila=d;desenhaFila();
+  }).catch(function(){});
+  api('reservas').then(function(d){
+    var p=d.itens.filter(function(r){return r.status==='pendente';}).length;
+    if(ST.pend!==null&&p>ST.pend)beep();
+    ST.pend=p;ST.res=d;desenhaRes();
+  }).catch(function(){});
+}
+$('add').onsubmit=function(e){
+  e.preventDefault();
+  api('fila_add',{nome:$('a-nome').value,pessoas:+$('a-pes').value,fone:$('a-fone').value}).then(function(){$('a-nome').value='';$('a-fone').value='';$('a-pes').value=2;atualizar();}).catch(function(x){alert(x.message);});
+};
+api('eu').then(function(j){j.logada?mostrarApp():mostrarLogin();}).catch(mostrarLogin);
+setInterval(atualizar,5000);
+})();
+</script>
+</body>
+</html>

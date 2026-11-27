@@ -1,0 +1,88 @@
+<?php
+require __DIR__ . '/lib.php';
+$a = $_GET['a'] ?? '';
+$min = (int)($CFG['min_por_grupo'] ?? 5);
+
+if ($a === 'login') {
+    exigir_post();
+    $pdo = db();
+    $pdo->prepare("DELETE FROM falhas_login WHERE ts<?")->execute([time() - 900]);
+    $q = $pdo->prepare("SELECT COUNT(*) FROM falhas_login WHERE ip=?"); $q->execute([ip()]);
+    if ((int)$q->fetchColumn() >= 8) { erro('Muitas tentativas. Aguarde 15 minutos.', 429); }
+    $d = entrada();
+    $senha = (string)($d['senha'] ?? '');
+    $user = strtolower(trim((string)($d['usuario'] ?? '')));
+    $hash = $CFG['equipe'][$user] ?? '$2y$10$invalidinvalidinvalidinvalidinvalidinvalidinvalidinvalidi';
+    if (!password_verify($senha, $hash)) {
+        $pdo->prepare("INSERT INTO falhas_login (ip, ts) VALUES (?,?)")->execute([ip(), time()]);
+        usleep(700000);
+        erro('Usuário ou senha incorretos.', 401);
+    }
+    sessao(); session_regenerate_id(true); $_SESSION['equipe'] = time(); $_SESSION['usuario'] = $user;
+    responder(['ok' => true]);
+}
+if ($a === 'logout') { exigir_post(); sessao(); $_SESSION = []; session_destroy(); responder(['ok' => true]); }
+if ($a === 'eu') { responder(['logada' => equipe_logada(), 'usuario' => $_SESSION['usuario'] ?? '']); }
+
+exigir_equipe();
+$pdo = db();
+
+if ($a === 'fila') {
+    $q = $pdo->prepare("SELECT * FROM fila WHERE dia=? AND status IN ('aguardando','chamado') ORDER BY id");
+    $q->execute([hoje()]);
+    $agora = time(); $out = []; $g = 0; $p = 0;
+    foreach ($q->fetchAll() as $r) {
+        if ($r['status'] === 'aguardando') { $g++; $p += (int)$r['pessoas']; }
+        $out[] = ['id' => (int)$r['id'], 'senha' => 'M ' . $r['n'], 'nome' => $r['nome'], 'fone' => $r['fone'],
+                  'pessoas' => (int)$r['pessoas'], 'status' => $r['status'], 'origem' => $r['origem'],
+                  'min' => max(0, intdiv($agora - (int)$r['criado'], 60))];
+    }
+    $q = $pdo->prepare("SELECT status, COUNT(*) c FROM fila WHERE dia=? GROUP BY status"); $q->execute([hoje()]);
+    $tot = []; foreach ($q->fetchAll() as $r) { $tot[$r['status']] = (int)$r['c']; }
+    responder(['itens' => $out, 'grupos' => $g, 'pessoas' => $p, 'espera' => ($g + 1) * $min, 'hoje' => $tot]);
+}
+if (in_array($a, ['fila_chamar', 'fila_sentou', 'fila_naoveio'], true)) {
+    exigir_post();
+    $id = (int)(entrada()['id'] ?? 0);
+    $novo = ['fila_chamar' => 'chamado', 'fila_sentou' => 'sentou', 'fila_naoveio' => 'naoveio'][$a];
+    $agora = time();
+    $pdo->prepare("UPDATE fila SET status=?, atualizado=?, chamado=CASE WHEN ?='chamado' THEN ? ELSE chamado END WHERE id=?")
+        ->execute([$novo, $agora, $novo, $agora, $id]);
+    responder(['ok' => true]);
+}
+if ($a === 'fila_add') {
+    exigir_post();
+    $d = entrada();
+    $nome = limpar_nome($d['nome'] ?? ''); $pessoas = (int)($d['pessoas'] ?? 0); $fone = so_digitos($d['fone'] ?? '');
+    if ($nome === '' || $pessoas < 1 || $pessoas > 20) { erro('Informe o nome e de 1 a 20 pessoas.'); }
+    if ($fone !== '' && !fone_valido($fone)) { erro('WhatsApp inválido. Deixe em branco se não tiver.'); }
+    for ($t = 0; $t < 5; $t++) {
+        try {
+            $q = $pdo->prepare("SELECT COALESCE(MAX(n),0)+1 FROM fila WHERE dia=?"); $q->execute([hoje()]);
+            $n = (int)$q->fetchColumn(); $agora = time();
+            $pdo->prepare("INSERT INTO fila (dia,n,token,nome,fone,pessoas,status,origem,ip,criado,atualizado) VALUES (?,?,?,?,?,?,'aguardando','balcao','',?,?)")
+                ->execute([hoje(), $n, token(), $nome, $fone, $pessoas, $agora, $agora]);
+            responder(['ok' => true, 'senha' => 'M ' . $n]);
+        } catch (PDOException $e) { continue; }
+    }
+    erro('Não foi possível adicionar.', 500);
+}
+
+if ($a === 'reservas') {
+    $q = $pdo->prepare("SELECT * FROM reservas WHERE data>=? ORDER BY data, hora, id");
+    $q->execute([date('Y-m-d', time() - 86400)]);
+    $out = [];
+    foreach ($q->fetchAll() as $r) {
+        $out[] = ['id' => (int)$r['id'], 'cod' => 'R ' . (100 + (int)$r['id']), 'nome' => $r['nome'], 'fone' => $r['fone'],
+                  'pessoas' => (int)$r['pessoas'], 'data' => $r['data'], 'hora' => $r['hora'], 'obs' => $r['obs'], 'status' => $r['status']];
+    }
+    responder(['itens' => $out]);
+}
+if (in_array($a, ['res_confirmar', 'res_semvaga', 'res_cancelar'], true)) {
+    exigir_post();
+    $id = (int)(entrada()['id'] ?? 0);
+    $novo = ['res_confirmar' => 'confirmada', 'res_semvaga' => 'sem_vaga', 'res_cancelar' => 'cancelada'][$a];
+    $pdo->prepare("UPDATE reservas SET status=?, atualizado=? WHERE id=?")->execute([$novo, time(), $id]);
+    responder(['ok' => true]);
+}
+erro('Ação desconhecida.', 404);
