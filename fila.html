@@ -134,7 +134,6 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 <div style="display: flex; flex-direction: column; gap: 16px; flex: 1; text-align: center; align-items: center">
 <div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 34px; line-height: 1.1; margin-top: 40px">Bom proveito, {{nome1}}!</div>
 <p style="margin: 0; font-size: 15px; color: #55463A">Obrigado por esperar com a gente. Que o café seja bem gostoso.</p>
-<button type="button" onClick="{{reiniciar}}" style="margin-top: auto; align-self: stretch; min-height: 52px; border: 1.5px solid #2B2118; border-radius: 999px; background: #FBF7EE; color: #2B2118; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Recomeçar a demonstração</button>
 </div>
 </sc-if>
 
@@ -178,6 +177,7 @@ const s = this.state;
 if (!s.token) { return; }
 chamar('api/fila.php?a=meu&token=' + encodeURIComponent(s.token)).then((m) => {
 if (m.status === 'chamado' && this.state.ultimoStatus !== 'chamado') { try { if (navigator.vibrate) { navigator.vibrate([300, 150, 300]); } } catch (e) { } }
+if (m.hoje === false) { lsSet('cdb_fila', ''); this.setState({ token: '', meu: null, ultimoStatus: '' }); return; }
 this.setState({ meu: m, ultimoStatus: m.status });
 }).catch((e) => { if (/n.o encontrada/i.test(e.message)) { lsSet('cdb_fila', ''); this.setState({ token: '', meu: null }); } });
 }

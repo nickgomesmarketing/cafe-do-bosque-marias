@@ -13,7 +13,7 @@ function ticket_publico(array $r, int $min): array {
         $pos = $nF + 1;
     }
     return ['senha' => 'M ' . $r['n'], 'nome' => $r['nome'], 'pessoas' => (int)$r['pessoas'], 'status' => $r['status'],
-            'posicao' => $pos, 'aFrente' => $nF, 'espera' => $pos * $min];
+            'posicao' => $pos, 'aFrente' => $nF, 'espera' => $pos * $min, 'hoje' => $r['dia'] === hoje()];
 }
 
 if ($a === 'resumo') {
