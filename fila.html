@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fila de espera · Café do Bosque Maria's</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.tx{background-image:url(img/textura.png);background-size:420px 420px}
+a{color:#8E1B16}a:hover{color:#5E110D}
+a.nl{color:#2B2118;text-decoration:none;font-weight:600;font-size:15px;padding:12px 12px;border-radius:8px;display:inline-flex;align-items:center;min-height:20px}
+a.nl:hover{background:#EFE5D0;color:#2B2118}
+a.btn{background:#A3211B;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:15px;padding:14px 24px;border-radius:999px;display:inline-flex;align-items:center;gap:8px}
+a.btn:hover{background:#7F1813;color:#FFFFFF}
+a.btn2{background:transparent;color:#2B2118;text-decoration:none;font-weight:700;font-size:15px;padding:13px 23px;border-radius:999px;border:1.5px solid #2B2118;display:inline-flex;align-items:center}
+a.btn2:hover{background:#2B2118;color:#FBF7EE}
+a.lk{color:#F6EFE2}a.lk:hover{color:#FFFFFF}
+a.card{background:#FBF7EE;color:#2B2118;text-decoration:none;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:6px;border:1px solid #E6DAC3}
+a.card:hover{border-color:#A3211B;color:#2B2118}
+
+header{position:sticky;top:0;z-index:60}
+@media (max-width:860px){.topbar{display:none}}
+.mmc,.mmb{display:none}
+@media (max-width:860px){
+header{flex-wrap:nowrap!important;gap:0!important;padding:8px 16px!important}
+header>a img{height:46px!important}
+header>a span{font-size:17px!important}
+.mmb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid #2B2118;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;margin-left:auto;background:#FBF7EE;color:#2B2118;user-select:none}
+.mmb::before{content:"\2630";font-size:18px;line-height:1}
+.mmc:checked+.mmb{background:#2B2118;color:#FBF7EE}
+.mmc:checked+.mmb::before{content:"\2715"}
+header nav{display:none!important;position:absolute;left:0;right:0;top:100%;background:#FBF7EE;border-bottom:1px solid #E6DAC3;flex-direction:column;align-items:stretch!important;gap:2px!important;padding:8px 16px 18px;box-shadow:0 16px 28px rgba(43,33,24,.18)}
+.mmc:checked~nav{display:flex!important}
+header nav a.nl{min-height:48px;font-size:17px;padding:0 14px}
+header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px}
+}
+</style>
+<style>x-dc{display:block}</style>
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<x-dc>
+
+
+<div class="tx" style="font-family: 'Mulish', system-ui, sans-serif; color: #2B2118; background-color: #FBF7EE; line-height: 1.6; position: relative; overflow: clip; isolation: isolate; min-height: 100vh">
+<img src="img/ramo.svg" alt="" aria-hidden="true" style="position: absolute; left: -46px; top: 150px; width: 230px; opacity: .32; z-index: -1; transform: rotate(-14deg)">
+<img src="img/ramo.svg" alt="" aria-hidden="true" style="position: absolute; right: -50px; top: 120px; width: 250px; opacity: .32; z-index: -1; transform: scaleX(-1) rotate(-10deg)">
+
+<div class="topbar" style="background: #3F5A2E; color: #F6EFE2; font-size: 13px; letter-spacing: .03em; text-align: center; padding: 9px 16px">Qua a sex 8h30–17h · Sáb 7h30–17h30 · Dom 7h30–12h30 · Café colonial aos sábados, domingos e feriados</div>
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 12px clamp(20px, 5vw, 72px); background: #FBF7EE; border-bottom: 1px solid #E6DAC3">
+<a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #2B2118">
+<img src="img/logo2.png" alt="Logo Café do Bosque Maria's" style="height: 84px; width: auto; display: block">
+<span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 22px; line-height: 1.1">Café do Bosque<br>Maria's</span>
+</a>
+<input type="checkbox" id="mm" class="mmc" aria-label="Abrir menu"><label for="mm" class="mmb">Menu</label>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px">
+<a class="nl" href="index.html">Início</a>
+<a class="nl" href="historia.html">Nossa história</a>
+<a class="nl" href="cafe-colonial.html">Café colonial</a>
+<a class="nl" href="bolos-decorados.html">Bolos decorados</a>
+<a class="nl" href="horarios.html">Horários e como chegar</a>
+<a class="nl" href="reservar-mesa.html">Reservar mesa</a>
+<a class="nl" href="fila-de-espera.html" style="background: #EFE5D0">Fila de espera</a>
+<a class="btn" href="https://wa.me/message/5DKFRZGZQELSH1" style="margin-left: 8px">Falar no WhatsApp</a>
+</nav>
+</header>
+
+
+
+<section style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: 20px clamp(16px, 5vw, 72px) 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+<div style="flex: 1 1 340px; max-width: 460px; min-width: 0; display: flex; flex-direction: column; align-items: center; margin: 0 auto">
+<div style="width: 100%; box-sizing: border-box; border: 1.5px solid #E6DAC3; border-radius: 24px; background: #FBF7EE; padding: 26px 22px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 12px 36px rgba(43,33,24,.12)">
+
+<sc-if value="{{isForm}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 14px; flex: 1">
+<div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 30px; line-height: 1.1">Entre na fila</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="fila-nome" style="font-size: 14px; font-weight: 700">Seu nome</label>
+<input id="fila-nome" type="text" value="{{nome}}" onChange="{{setNome}}" autocomplete="off" style="min-height: 48px; box-sizing: border-box; border: 1.5px solid #B9A88A; border-radius: 12px; padding: 10px 14px; font-family: inherit; font-size: 16px; background: #FFFFFF; color: #2B2118">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="fila-fone" style="font-size: 14px; font-weight: 700">Seu WhatsApp (com DDD)</label>
+<input id="fila-fone" type="text" inputmode="tel" value="{{fone}}" onChange="{{setFone}}" placeholder="(19) 9 0000-0000" autocomplete="off" style="min-height: 48px; box-sizing: border-box; border: 1.5px solid #B9A88A; border-radius: 12px; padding: 10px 14px; font-family: inherit; font-size: 16px; background: #FFFFFF; color: #2B2118">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; font-weight: 700">Quantas pessoas?</span>
+<div style="display: flex; align-items: center; gap: 16px">
+<button type="button" aria-label="Diminuir número de pessoas" onClick="{{menos}}" style="width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #3F5A2E; background: #FBF7EE; color: #2F4522; font-size: 24px; font-family: inherit; cursor: pointer">−</button>
+<span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 36px; line-height: 1; min-width: 40px; text-align: center">{{pessoas}}</span>
+<button type="button" aria-label="Aumentar número de pessoas" onClick="{{mais}}" style="width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #3F5A2E; background: #FBF7EE; color: #2F4522; font-size: 24px; font-family: inherit; cursor: pointer">+</button>
+</div>
+</div>
+<sc-if value="{{erro}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #8E1B16; font-weight: 700">{{erro}}</span></sc-if>
+<button type="button" onClick="{{entrar}}" style="margin-top: auto; min-height: 52px; border: 0; border-radius: 999px; background: #A3211B; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Entrar na fila</button>
+<span style="font-size: 12px; color: #55463A; text-align: center">Usamos o seu WhatsApp só para chamar você.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{isFila}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px; flex: 1">
+<div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1.1">Pronto, {{nome1}}! Seu lugar está guardado.</div>
+<div style="background: #3F5A2E; color: #F6EFE2; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 4px; text-align: center">
+<span style="font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #E3EAD6">Sua senha</span>
+<span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 56px; line-height: 1">{{senha}}</span>
+<span style="font-size: 14px">Mesa para {{meuPessoas}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="background: #F1E7D2; border-radius: 14px; padding: 14px; text-align: center"><div style="font-size: 12px; color: #55463A">Posição na fila</div><div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 30px; line-height: 1.1">{{posicao}}º</div></div>
+<div style="background: #F1E7D2; border-radius: 14px; padding: 14px; text-align: center"><div style="font-size: 12px; color: #55463A">Espera estimada</div><div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 30px; line-height: 1.1">{{esperaEst}}</div></div>
+</div>
+<div style="font-size: 14px; font-weight: 700; text-align: center">{{frente}}</div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: #55463A"><span style="width: 8px; height: 8px; border-radius: 50%; background: #3F5A2E; display: inline-block"></span>Atualizado ao vivo</div>
+<p style="margin: 0; font-size: 14px; color: #55463A">Pode passear pelo bosque ou conhecer a vitrine da padaria. Quando a mesa estiver pronta, nossa equipe chama você pelo WhatsApp.</p>
+<button type="button" onClick="{{sair}}" style="margin-top: auto; min-height: 48px; border: 1.5px solid #2B2118; border-radius: 999px; background: #FBF7EE; color: #2B2118; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Sair da fila</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isPronta}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 16px; flex: 1; text-align: center; align-items: center">
+<span style="width: 84px; height: 84px; border-radius: 50%; background: #3F5A2E; display: flex; align-items: center; justify-content: center; margin-top: 16px">
+<svg aria-hidden="true" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#F6EFE2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+</span>
+<div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px; line-height: 1.1">Sua mesa está pronta, {{nome1}}!</div>
+<p style="margin: 0; font-size: 15px; color: #55463A">Apresente a senha <b>{{senha}}</b> na recepção. Guardamos a sua mesa por alguns minutos.</p>
+<div style="background: #E9E2D3; border-radius: 14px; padding: 12px 14px; font-size: 13px; text-align: left; width: 100%; box-sizing: border-box"><span style="font-weight: 700">Também enviamos no seu WhatsApp:</span><br>"Oi, {{nome1}}! Sua mesa no Café do Bosque Maria's está pronta. Sua senha é {{senha}}. Esperamos você na recepção."</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSentou}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 16px; flex: 1; text-align: center; align-items: center">
+<div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 34px; line-height: 1.1; margin-top: 40px">Bom proveito, {{nome1}}!</div>
+<p style="margin: 0; font-size: 15px; color: #55463A">Obrigado por esperar com a gente. Que o café seja bem gostoso.</p>
+<button type="button" onClick="{{reiniciar}}" style="margin-top: auto; align-self: stretch; min-height: 52px; border: 1.5px solid #2B2118; border-radius: 999px; background: #FBF7EE; color: #2B2118; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Recomeçar a demonstração</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isNaoVeio}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 16px; flex: 1; text-align: center; align-items: center">
+<div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 30px; line-height: 1.1; margin-top: 40px">Sua senha foi encerrada</div>
+<p style="margin: 0; font-size: 15px; color: #55463A">Como não nos encontramos na recepção, liberamos a mesa. Você pode entrar na fila de novo quando quiser.</p>
+<button type="button" onClick="{{reiniciar}}" style="margin-top: auto; align-self: stretch; min-height: 52px; border: 0; border-radius: 999px; background: #A3211B; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Entrar na fila de novo</button>
+</div>
+</sc-if>
+
+</div>
+</div>
+</section>
+
+
+
+
+
+
+</div>
+</x-dc>
+<script>
+
+
+const fone10 = (v) => v.replace(/\D/g, '');
+const mask = (v) => { const d = fone10(v).slice(0, 11); if (d.length <= 2) { return d; } if (d.length <= 7) { return '(' + d.slice(0, 2) + ') ' + d.slice(2); } return '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4); };
+const lsGet = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+const lsSet = (k, v) => { try { if (v) { localStorage.setItem(k, v); } else { localStorage.removeItem(k); } } catch (e) { } };
+const chamar = (url, body) => fetch(url, body === undefined ? { cache: 'no-store' } : { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'fetch' }, body: JSON.stringify(body) }).then((r) => r.json().then((j) => { if (!r.ok) { throw new Error(j.erro || 'Algo deu errado. Tente de novo.'); } return j; }));
+
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { open: false, msgs: [{ bot: true, text: 'Oi! Eu sou o Bosquinho, assistente virtual do Café do Bosque Maria\u0027s. Sobre o que você quer saber?' }],
+nome: '', fone: '', pessoas: 2, erro: '', enviando: false, token: lsGet('cdb_fila'), meu: null, ultimoStatus: '' };
+setTimeout(() => { this.atualizar(); setInterval(() => this.atualizar(), 5000); }, 0);
+}
+atualizar() {
+const s = this.state;
+if (!s.token) { return; }
+chamar('api/fila.php?a=meu&token=' + encodeURIComponent(s.token)).then((m) => {
+if (m.status === 'chamado' && this.state.ultimoStatus !== 'chamado') { try { if (navigator.vibrate) { navigator.vibrate([300, 150, 300]); } } catch (e) { } }
+this.setState({ meu: m, ultimoStatus: m.status });
+}).catch((e) => { if (/n.o encontrada/i.test(e.message)) { lsSet('cdb_fila', ''); this.setState({ token: '', meu: null }); } });
+}
+renderVals() {
+const s = this.state;
+const topics = [
+{ label: 'Horários', text: 'Quarta a sexta: 8h30 às 17h\nSábado: 7h30 às 17h30\nDomingo: 7h30 às 12h30\nSegunda e terça estamos fechados.', href: 'horarios.html', linkLabel: 'Ver todos os horários' },
+{ label: 'Valores do café colonial', text: 'Adulto: R$ 75,00\nCriança de 5 a 10 anos: R$ 45,00\nIdoso a partir de 75 anos: R$ 45,00\nBariátrica, com carteirinha: R$ 55,00\nSão mais de 60 itens, com bebidas inclusas.', href: 'cafe-colonial.html', linkLabel: 'Conhecer o café colonial' },
+{ label: 'Quando tem café colonial?', text: 'Aos sábados e domingos, das 7h30 às 12h30, e também nos feriados.', href: 'cafe-colonial.html', linkLabel: 'Ver detalhes' },
+{ label: 'Como chegar', text: 'Estamos na Avenida Cinco, 520, no Bosque dos Eucaliptos, em Nova Odessa.', href: 'https://maps.app.goo.gl/G3EwEH6C3pj4SuEk9', linkLabel: 'Abrir rota no Google Maps' },
+{ label: 'Bolos decorados', text: 'Os bolos decorados são feitos à mão pela Gabi. Para encomendar, fale com a equipe pelo WhatsApp e conte o tema e a data da comemoração.', href: 'bolos-decorados.html', linkLabel: 'Ver bolos decorados' },
+{ label: 'Reservar mesa', text: 'Para garantir uma mesa em um dia e horário, peça a sua reserva na aba Reservar mesa. A nossa equipe confirma pelo seu WhatsApp.', href: 'reservar-mesa.html', linkLabel: 'Reservar mesa' },
+{ label: 'Fila de espera', text: 'Sem reserva? Ao chegar, leia o QR Code na entrada, entre na fila pelo celular e acompanhe a sua posição. A gente avisa no WhatsApp quando a mesa estiver pronta.', href: 'fila-de-espera.html', linkLabel: 'Ver como funciona' },
+{ label: 'Encomendas', text: 'Para encomendas dos nossos produtos, pedimos dois dias úteis de antecedência. Você combina tudo com a equipe pelo WhatsApp.', href: 'https://wa.me/message/5DKFRZGZQELSH1', linkLabel: 'Fazer encomenda no WhatsApp' },
+{ label: 'Falar com uma pessoa', text: 'Claro! A nossa equipe atende você pelo WhatsApp.', href: 'https://wa.me/message/5DKFRZGZQELSH1', linkLabel: 'Abrir o WhatsApp' }
+];
+const meu = s.meu;
+const st = meu ? meu.status : '';
+return {
+open: s.open,
+toggle: () => this.setState({ open: !s.open }),
+msgs: s.msgs.slice().reverse(),
+opts: topics.map((t) => ({ label: t.label, pick: () => this.setState({ msgs: s.msgs.concat([{ user: true, text: t.label }, { bot: true, text: t.text, hasLink: true, href: t.href, linkLabel: t.linkLabel }]) }) })),
+isForm: !meu || st === 'saiu', isFila: st === 'aguardando', isPronta: st === 'chamado', isSentou: st === 'sentou', isNaoVeio: st === 'naoveio',
+nome: s.nome, fone: s.fone, pessoas: s.pessoas, erro: s.erro,
+setNome: (e) => this.setState({ nome: e.target.value, erro: '' }),
+setFone: (e) => this.setState({ fone: mask(e.target.value), erro: '' }),
+menos: () => this.setState({ pessoas: Math.max(1, s.pessoas - 1) }),
+mais: () => this.setState({ pessoas: Math.min(20, s.pessoas + 1) }),
+entrar: () => {
+if (s.enviando) { return; }
+if (!s.nome.trim()) { this.setState({ erro: 'Digite seu nome para entrar na fila.' }); return; }
+if (fone10(s.fone).length < 10) { this.setState({ erro: 'Digite o seu WhatsApp com DDD, para a gente chamar você.' }); return; }
+this.setState({ enviando: true, erro: '' });
+chamar('api/fila.php?a=entrar', { nome: s.nome.trim(), fone: s.fone, pessoas: s.pessoas }).then((m) => {
+lsSet('cdb_fila', m.token);
+this.setState({ token: m.token, meu: m, ultimoStatus: m.status, enviando: false });
+}).catch((e) => this.setState({ enviando: false, erro: e.message }));
+},
+sair: () => { chamar('api/fila.php?a=sair', { token: s.token }).then(() => this.atualizar()).catch(() => { }); },
+reiniciar: () => { lsSet('cdb_fila', ''); this.setState({ token: '', meu: null, nome: '', fone: '', pessoas: 2, erro: '', ultimoStatus: '' }); },
+nome1: meu ? meu.nome.split(' ')[0] : '', senha: meu ? meu.senha : '', meuPessoas: meu ? meu.pessoas : '',
+posicao: meu ? meu.posicao : 0, esperaEst: meu ? (meu.posicao <= 1 ? '~5 min' : '~' + meu.espera + ' min') : '',
+frente: meu ? (meu.aFrente === 0 ? 'Você é o próximo!' : (meu.aFrente === 1 ? '1 grupo na sua frente' : meu.aFrente + ' grupos na sua frente')) : ''
+};
+}
+}
+
+
+DCLogic.mount(Component);
+</script>
+</body>
+</html>

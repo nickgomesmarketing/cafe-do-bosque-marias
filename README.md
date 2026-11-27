@@ -4,13 +4,13 @@ Site institucional do Café do Bosque Maria's (Nova Odessa, SP), feito por Nick 
 
 ## Como funciona
 
-- **Cliente:** lê o QR Code na entrada, abre `fila-de-espera.html`, informa nome, WhatsApp e número de pessoas e recebe uma senha. A tela mostra a posição e se atualiza sozinha. Quando a mesa fica pronta, aparece o aviso na tela.
+- **Cliente:** lê o QR Code na entrada, abre `fila-de-espera.html` (página do site) e `fila.html` (destino direto do QR Code), informa nome, WhatsApp e número de pessoas e recebe uma senha. A tela mostra a posição e se atualiza sozinha. Quando a mesa fica pronta, aparece o aviso na tela.
 - **Equipe:** abre `painel.html`, entra com usuário e senha e vê a fila e as reservas. Um toque em **Chamar mesa** avisa o cliente na tela dele, e o botão **Avisar no WhatsApp** abre o WhatsApp com a mensagem pronta. É o WhatsApp comum, sem API paga e sem custo por mensagem.
 - **Reservas:** o cliente escolhe dia, horário e pessoas em `reservar-mesa.html`. O pedido cai no painel como "Aguardando"; a equipe confirma ou informa que não há vaga e avisa pelo WhatsApp.
 
 ## Páginas
 
-`index.html` · `historia.html` · `cafe-colonial.html` · `bolos-decorados.html` · `reservar-mesa.html` · `horarios.html` · `fila-de-espera.html` · `painel.html` (equipe, sem link no site e fora do Google)
+`index.html` · `historia.html` · `cafe-colonial.html` · `bolos-decorados.html` · `reservar-mesa.html` · `horarios.html` · `fila-de-espera.html` (página do site) e `fila.html` (destino direto do QR Code) · `painel.html` (equipe, sem link no site e fora do Google)
 
 ## Tecnologia
 
