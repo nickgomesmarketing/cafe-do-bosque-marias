@@ -10,7 +10,7 @@ Site institucional do Café do Bosque Maria's (Nova Odessa, SP), feito por Nick 
 
 ## Páginas
 
-`index.html` · `historia.html` · `cafe-colonial.html` · `bolos-decorados.html` · `reservar-mesa.html` · `horarios.html` · `fila-de-espera.html` (página do site) e `fila.html` (destino direto do QR Code) · `painel.html` (equipe, sem link no site e fora do Google)
+`index.html` · `blog.html` (6 artigos em `blog/`) · `historia.html` · `cafe-colonial.html` · `bolos-decorados.html` · `reservar-mesa.html` · `horarios.html` · `fila-de-espera.html` (página do site) e `fila.html` (destino direto do QR Code) · `painel.html` (equipe, sem link no site e fora do Google)
 
 ## Tecnologia
 
