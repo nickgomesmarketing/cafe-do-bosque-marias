@@ -23,7 +23,6 @@ HTML, CSS e JavaScript no navegador, mais PHP 8 e MySQL no servidor (pasta `api/
 | `api/equipe.php` | Painel: login, fila e reservas |
 | `api/lib.php` | Banco de dados e funções comuns |
 | `api/config.sample.php` | Modelo da configuração (o `config.php` real nunca vai para o Git) |
-| `api/instalar.php` | Instalador de uso único; grava a configuração e se apaga |
 
 ## Segurança
 
