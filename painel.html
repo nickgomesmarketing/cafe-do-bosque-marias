@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#3F5A2E">
 <title>Painel da equipe · Café do Bosque Maria's</title>
-<link rel="icon" href="img/logo2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -85,6 +89,7 @@ input{min-height:44px;border:1.5px solid #B9A88A;border-radius:12px;padding:8px 
           <label style="font-size:12px;font-weight:700;display:flex;flex-direction:column;gap:4px">Somar por grupo na frente (min)<input id="c-passo" type="number" min="0" max="60" step="1" style="width:110px"></label>
           <button class="btn" id="c-salvar" type="button">Salvar</button>
         </div>
+        <div id="c-msg" style="font-size:14px;margin-top:10px;min-height:20px"></div>
         <div class="sub" id="c-info" style="font-size:14px;color:var(--mute);margin-top:10px"></div>
       </div>
       <form class="add" id="add">
@@ -108,9 +113,10 @@ var $=function(i){return document.getElementById(i)};
 var ST={tab:'fila',filtro:'pend',fila:null,res:null,somOn:true,ids:null,pend:null};
 var MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],SEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 function api(a,body){
-  var o={credentials:'same-origin',headers:{'X-Requested-With':'fetch'}};
-  if(body!==undefined){o.method='POST';o.headers['Content-Type']='application/json';o.body=JSON.stringify(body);}
-  return fetch('api/equipe.php?a='+a,o).then(function(r){return r.json().then(function(j){if(r.status===401){mostrarLogin();throw new Error('401');}if(!r.ok){throw new Error(j.erro||'Erro');}return j;});});
+  var o={credentials:'same-origin',cache:'no-store',headers:{'X-Requested-With':'fetch'}};
+  var url='api/equipe.php?a='+a;
+  if(body!==undefined){o.method='POST';o.headers['Content-Type']='application/json';o.body=JSON.stringify(body);}else{url+='&_='+Date.now();}
+  return fetch(url,o).then(function(r){return r.json().then(function(j){if(r.status===401){mostrarLogin();throw new Error('401');}if(!r.ok){throw new Error(j.erro||'Erro');}return j;});});
 }
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function fmtFone(d){d=String(d||'');if(d.length===11)return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);if(d.length===10)return '('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);return d;}
@@ -129,13 +135,28 @@ $('sair').onclick=function(){api('logout',{}).then(mostrarLogin);};
 $('som').onclick=function(){ST.somOn=!ST.somOn;$('som').textContent='🔔 Som: '+(ST.somOn?'ligado':'desligado');if(ST.somOn)beep();};
 document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){ST.tab=b.dataset.t;document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b);});$('v-fila').hidden=ST.tab!=='fila';$('v-res').hidden=ST.tab!=='res';};});
 var PRESETS=[['Tranquilo',10,3],['Movimentado',25,5],['Muito movimentado',40,8],['Lotado',60,10]];
+var salvando=false;
+function msgCfg(t,erro){var m=$('c-msg');m.textContent=t;m.style.color=erro?'#8E1B16':'#2F4522';m.style.fontWeight='700';}
 function desenhaCfg(d){
-  var pr=$('presets');if(!pr.dataset.ok){pr.dataset.ok=1;PRESETS.forEach(function(x){var b=el('button','chip',x[0]+' · '+x[1]+' min');b.type='button';b.onclick=function(){$('c-base').value=x[1];$('c-passo').value=x[2];};pr.appendChild(b);});}
-  if(document.activeElement!==$('c-base')&&document.activeElement!==$('c-passo')&&!ST.cfgSujo){$('c-base').value=d.espera_base;$('c-passo').value=d.espera_passo;}
-  $('c-info').textContent='Quem entrar agora espera cerca de '+d.espera+' min.'+(d.media_real!=null?' Média real das últimas chamadas: '+d.media_real+' min.':'');
+  var pr=$('presets');
+  if(!pr.dataset.ok){pr.dataset.ok=1;PRESETS.forEach(function(x){var b=el('button','chip',x[0]+' · '+x[1]+' min');b.type='button';b.onclick=function(){$('c-base').value=x[1];$('c-passo').value=x[2];salvarCfg();};pr.appendChild(b);});}
+  if(!salvando&&!ST.cfgSujo&&document.activeElement!==$('c-base')&&document.activeElement!==$('c-passo')){$('c-base').value=d.espera_base;$('c-passo').value=d.espera_passo;}
+  $('c-info').textContent='Valor em vigor: '+d.espera_base+' min para o próximo, +'+d.espera_passo+' min por grupo na frente. Quem entrar agora espera cerca de '+d.espera+' min.'+(d.media_real!=null?' Média real das últimas chamadas: '+d.media_real+' min.':'');
 }
-$('c-base').oninput=$('c-passo').oninput=function(){ST.cfgSujo=true;};
-$('c-salvar').onclick=function(){api('espera_salvar',{base:+$('c-base').value,passo:+$('c-passo').value}).then(function(){ST.cfgSujo=false;atualizar();$('c-salvar').textContent='Salvo ✓';setTimeout(function(){$('c-salvar').textContent='Salvar';},1500);}).catch(function(e){alert(e.message);});};
+$('c-base').oninput=$('c-passo').oninput=function(){ST.cfgSujo=true;msgCfg('Altere e toque em Salvar.',false);};
+function salvarCfg(){
+  if(salvando)return;
+  var vb=$('c-base').value.trim(),vp=$('c-passo').value.trim(),b=Number(vb),p=Number(vp);
+  if(vb===''||vp===''||!isFinite(b)||!isFinite(p)||b<0||b>240||p<0||p>60||Math.floor(b)!==b||Math.floor(p)!==p){msgCfg('Use números inteiros: espera de 0 a 240 min e acréscimo de 0 a 60 min.',true);return;}
+  salvando=true;$('c-salvar').disabled=true;$('c-salvar').textContent='Salvando…';msgCfg('Salvando…',false);
+  api('espera_salvar',{base:b,passo:p}).then(function(){return api('fila');}).then(function(d){
+    if(d.espera_base!==b||d.espera_passo!==p){throw new Error('O servidor não confirmou o valor. Tente de novo.');}
+    ST.cfgSujo=false;ST.seqF=(ST.seqF||0)+1;ST.fila=d;desenhaFila();salvando=false;
+    $('c-base').value=d.espera_base;$('c-passo').value=d.espera_passo;desenhaCfg(d);
+    msgCfg('Salvo e confirmado às '+new Date().toLocaleTimeString('pt-BR')+'. Os clientes veem o novo tempo em até 4 segundos.',false);
+  }).catch(function(e){msgCfg(e.message==='401'?'Sessão expirada. Entre de novo.':('Não salvou: '+e.message),true);}).then(function(){salvando=false;$('c-salvar').disabled=false;$('c-salvar').textContent='Salvar';});
+}
+$('c-salvar').onclick=salvarCfg;
 function acao(a,id){return function(){api(a,{id:id}).then(atualizar).catch(function(e){alert(e.message);});};}
 
 function desenhaFila(){
@@ -195,7 +216,9 @@ function desenhaRes(){
 }
 function atualizar(){
   if($('app').hidden)return;
+  var meuSeq=(ST.seqF=(ST.seqF||0)+1);
   api('fila').then(function(d){
+    if(meuSeq!==ST.seqF)return;
     var ids=d.itens.map(function(r){return r.id;});
     if(ST.ids&&ids.some(function(x){return ST.ids.indexOf(x)<0;}))beep();
     ST.ids=ids;ST.fila=d;desenhaFila();desenhaCfg(d);
@@ -211,7 +234,8 @@ $('add').onsubmit=function(e){
   api('fila_add',{nome:$('a-nome').value,pessoas:+$('a-pes').value,fone:$('a-fone').value}).then(function(){$('a-nome').value='';$('a-fone').value='';$('a-pes').value=2;atualizar();}).catch(function(x){alert(x.message);});
 };
 api('eu').then(function(j){j.logada?mostrarApp():mostrarLogin();}).catch(mostrarLogin);
-setInterval(atualizar,5000);
+setInterval(atualizar,3000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)atualizar();});
 })();
 </script>
 </body>

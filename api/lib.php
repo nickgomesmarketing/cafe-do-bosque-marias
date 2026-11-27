@@ -6,10 +6,11 @@ if (!is_file($cfgFile)) { responder(['erro' => 'Servidor ainda não configurado.
 $CFG = require $cfgFile;
 date_default_timezone_set($CFG['timezone'] ?? 'America/Sao_Paulo');
 header('Content-Type: application/json; charset=utf-8');
-header('Cache-Control: no-store');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache'); header('Expires: 0'); header('X-LiteSpeed-Cache-Control: no-cache');
 
 function responder($dados, int $codigo = 200): void {
-    if (!headers_sent()) { http_response_code($codigo); header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store'); }
+    if (!headers_sent()) { http_response_code($codigo); header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0'); header('Pragma: no-cache'); header('X-LiteSpeed-Cache-Control: no-cache'); }
     echo json_encode($dados, JSON_UNESCAPED_UNICODE);
     exit;
 }
