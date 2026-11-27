@@ -76,6 +76,17 @@ input{min-height:44px;border:1.5px solid #B9A88A;border-radius:12px;padding:8px 
         <div class="stat"><b id="s-e">0</b><span>Espera estimada (min)</span></div>
         <div class="stat"><b id="s-s">0</b><span>Já sentaram hoje</span></div>
       </div>
+      <div class="card" id="cfg" style="display:block">
+        <div style="font-weight:700;font-size:17px;margin-bottom:4px">Tempo de espera de hoje</div>
+        <div class="sub" style="font-size:14px;color:var(--mute);margin-bottom:10px">Defina conforme o movimento. O cliente vê esse tempo ao entrar na fila e ele diminui sozinho conforme as mesas são chamadas.</div>
+        <div class="filtros" id="presets"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end">
+          <label style="font-size:12px;font-weight:700;display:flex;flex-direction:column;gap:4px">Espera para o próximo da fila (min)<input id="c-base" type="number" min="0" max="240" step="5" style="width:110px"></label>
+          <label style="font-size:12px;font-weight:700;display:flex;flex-direction:column;gap:4px">Somar por grupo na frente (min)<input id="c-passo" type="number" min="0" max="60" step="1" style="width:110px"></label>
+          <button class="btn" id="c-salvar" type="button">Salvar</button>
+        </div>
+        <div class="sub" id="c-info" style="font-size:14px;color:var(--mute);margin-top:10px"></div>
+      </div>
       <form class="add" id="add">
         <label>Chegou sem celular?<input id="a-nome" placeholder="Nome" maxlength="80" required></label>
         <label>Pessoas<input id="a-pes" type="number" min="1" max="20" value="2" style="width:84px"></label>
@@ -117,6 +128,14 @@ $('senha').onkeydown=function(e){if(e.key==='Enter')$('entrar').click();};
 $('sair').onclick=function(){api('logout',{}).then(mostrarLogin);};
 $('som').onclick=function(){ST.somOn=!ST.somOn;$('som').textContent='🔔 Som: '+(ST.somOn?'ligado':'desligado');if(ST.somOn)beep();};
 document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){ST.tab=b.dataset.t;document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b);});$('v-fila').hidden=ST.tab!=='fila';$('v-res').hidden=ST.tab!=='res';};});
+var PRESETS=[['Tranquilo',10,3],['Movimentado',25,5],['Muito movimentado',40,8],['Lotado',60,10]];
+function desenhaCfg(d){
+  var pr=$('presets');if(!pr.dataset.ok){pr.dataset.ok=1;PRESETS.forEach(function(x){var b=el('button','chip',x[0]+' · '+x[1]+' min');b.type='button';b.onclick=function(){$('c-base').value=x[1];$('c-passo').value=x[2];};pr.appendChild(b);});}
+  if(document.activeElement!==$('c-base')&&document.activeElement!==$('c-passo')&&!ST.cfgSujo){$('c-base').value=d.espera_base;$('c-passo').value=d.espera_passo;}
+  $('c-info').textContent='Quem entrar agora espera cerca de '+d.espera+' min.'+(d.media_real!=null?' Média real das últimas chamadas: '+d.media_real+' min.':'');
+}
+$('c-base').oninput=$('c-passo').oninput=function(){ST.cfgSujo=true;};
+$('c-salvar').onclick=function(){api('espera_salvar',{base:+$('c-base').value,passo:+$('c-passo').value}).then(function(){ST.cfgSujo=false;atualizar();$('c-salvar').textContent='Salvo ✓';setTimeout(function(){$('c-salvar').textContent='Salvar';},1500);}).catch(function(e){alert(e.message);});};
 function acao(a,id){return function(){api(a,{id:id}).then(atualizar).catch(function(e){alert(e.message);});};}
 
 function desenhaFila(){
@@ -179,7 +198,7 @@ function atualizar(){
   api('fila').then(function(d){
     var ids=d.itens.map(function(r){return r.id;});
     if(ST.ids&&ids.some(function(x){return ST.ids.indexOf(x)<0;}))beep();
-    ST.ids=ids;ST.fila=d;desenhaFila();
+    ST.ids=ids;ST.fila=d;desenhaFila();desenhaCfg(d);
   }).catch(function(){});
   api('reservas').then(function(d){
     var p=d.itens.filter(function(r){return r.status==='pendente';}).length;

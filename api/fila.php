@@ -13,14 +13,14 @@ function ticket_publico(array $r, int $min): array {
         $pos = $nF + 1;
     }
     return ['senha' => 'M ' . $r['n'], 'nome' => $r['nome'], 'pessoas' => (int)$r['pessoas'], 'status' => $r['status'],
-            'posicao' => $pos, 'aFrente' => $nF, 'espera' => $pos * $min, 'hoje' => $r['dia'] === hoje()];
+            'posicao' => $pos, 'aFrente' => $nF, 'espera' => $pos > 0 ? espera_para($pos) : 0, 'hoje' => $r['dia'] === hoje()];
 }
 
 if ($a === 'resumo') {
     $q = db()->prepare("SELECT COUNT(*) c, COALESCE(SUM(pessoas),0) p FROM fila WHERE dia=? AND status='aguardando'");
     $q->execute([hoje()]);
     $r = $q->fetch();
-    responder(['grupos' => (int)$r['c'], 'pessoas' => (int)$r['p'], 'espera' => ((int)$r['c'] + 1) * $min]);
+    responder(['grupos' => (int)$r['c'], 'pessoas' => (int)$r['p'], 'espera' => espera_para((int)$r['c'] + 1)]);
 }
 
 if ($a === 'entrar') {

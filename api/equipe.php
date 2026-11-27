@@ -27,6 +27,19 @@ if ($a === 'eu') { responder(['logada' => equipe_logada(), 'usuario' => $_SESSIO
 exigir_equipe();
 $pdo = db();
 
+function media_real(): ?int {
+    $q = db()->prepare("SELECT chamado - criado FROM fila WHERE dia=? AND chamado IS NOT NULL ORDER BY chamado DESC LIMIT 8");
+    $q->execute([hoje()]);
+    $v = array_map('intval', $q->fetchAll(PDO::FETCH_COLUMN));
+    return count($v) >= 2 ? (int)round(array_sum($v) / count($v) / 60) : null;
+}
+if ($a === 'espera_salvar') {
+    exigir_post();
+    $d = entrada(); $b = (int)($d['base'] ?? -1); $p = (int)($d['passo'] ?? -1);
+    if ($b < 0 || $b > 240 || $p < 0 || $p > 60) { erro('Informe a espera de 0 a 240 min e o acréscimo de 0 a 60 min.'); }
+    cfg_set('espera_base', $b); cfg_set('espera_passo', $p);
+    responder(['ok' => true]);
+}
 if ($a === 'fila') {
     $q = $pdo->prepare("SELECT * FROM fila WHERE dia=? AND status IN ('aguardando','chamado') ORDER BY id");
     $q->execute([hoje()]);
@@ -39,7 +52,8 @@ if ($a === 'fila') {
     }
     $q = $pdo->prepare("SELECT status, COUNT(*) c FROM fila WHERE dia=? GROUP BY status"); $q->execute([hoje()]);
     $tot = []; foreach ($q->fetchAll() as $r) { $tot[$r['status']] = (int)$r['c']; }
-    responder(['itens' => $out, 'grupos' => $g, 'pessoas' => $p, 'espera' => ($g + 1) * $min, 'hoje' => $tot]);
+    responder(['itens' => $out, 'grupos' => $g, 'pessoas' => $p, 'espera' => espera_para($g + 1), 'hoje' => $tot,
+                'espera_base' => cfg_get('espera_base', 10), 'espera_passo' => cfg_get('espera_passo', 5), 'media_real' => media_real()]);
 }
 if (in_array($a, ['fila_chamar', 'fila_sentou', 'fila_naoveio'], true)) {
     exigir_post();

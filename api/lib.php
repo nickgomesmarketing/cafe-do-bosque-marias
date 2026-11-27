@@ -38,6 +38,7 @@ function db(): PDO {
         pessoas INT NOT NULL, data CHAR(10) NOT NULL, hora CHAR(5) NOT NULL, obs VARCHAR(300) NOT NULL DEFAULT '',
         status VARCHAR(12) NOT NULL DEFAULT 'pendente', ip VARCHAR(45) NOT NULL DEFAULT '',
         criado INT NOT NULL, atualizado INT NOT NULL, UNIQUE (token))");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS config (k VARCHAR(40) PRIMARY KEY, v VARCHAR(100) NOT NULL)");
     $pdo->exec("CREATE TABLE IF NOT EXISTS falhas_login (id $pk, ip VARCHAR(45) NOT NULL, ts INT NOT NULL)");
     return $pdo;
 }
@@ -76,3 +77,20 @@ function sessao(): void {
 }
 function equipe_logada(): bool { sessao(); return !empty($_SESSION['equipe']) && $_SESSION['equipe'] > time() - 12 * 3600; }
 function exigir_equipe(): void { if (!equipe_logada()) { erro('Faça login para continuar.', 401); } }
+
+function cfg_get(string $k, int $padrao): int {
+    $q = db()->prepare("SELECT v FROM config WHERE k=?"); $q->execute([$k]);
+    $v = $q->fetchColumn();
+    return $v === false ? $padrao : (int)$v;
+}
+function cfg_set(string $k, int $v): void {
+    $q = db()->prepare("SELECT COUNT(*) FROM config WHERE k=?"); $q->execute([$k]);
+    if ((int)$q->fetchColumn() > 0) { db()->prepare("UPDATE config SET v=? WHERE k=?")->execute([(string)$v, $k]); }
+    else { db()->prepare("INSERT INTO config (k,v) VALUES (?,?)")->execute([$k, (string)$v]); }
+}
+/** Espera (min) para quem está na posição $pos (1 = próximo da fila): base + (pos-1)*passo, arredondada para cima de 5 em 5. */
+function espera_para(int $pos): int {
+    $base = cfg_get('espera_base', 10); $passo = cfg_get('espera_passo', 5);
+    $m = $base + max(0, $pos - 1) * $passo;
+    return (int)(ceil($m / 5) * 5);
+}
