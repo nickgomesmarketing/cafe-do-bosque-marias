@@ -27,7 +27,7 @@ a.card:hover{border-color:#A3211B;color:#2B2118}
 
 header{z-index:60}
 .mmc,.mmb{display:none}
-@media (min-width:1301px){
+@media (min-width:1401px){
 header{flex-wrap:nowrap!important;gap:12px!important;padding:12px 24px!important}
 header>a{flex:none}
 header>a img{height:66px!important}
@@ -36,7 +36,7 @@ header nav{flex-wrap:nowrap!important;gap:0!important;white-space:nowrap}
 header nav a.nl{font-size:14px;padding:10px 8px}
 header nav a.btn{padding:12px 18px;font-size:14px;margin-left:4px!important}
 }
-@media (min-width:1001px) and (max-width:1300px){
+@media (min-width:1141px) and (max-width:1400px){
 header{flex-wrap:nowrap!important;gap:10px!important;padding:10px 14px!important}
 header>a{flex:none}
 header>a img{height:58px!important}
@@ -45,11 +45,14 @@ header nav{flex-wrap:nowrap!important;gap:0!important;white-space:nowrap;margin-
 header nav a.nl{font-size:13.5px;padding:9px 6px}
 header nav a.btn{padding:10px 14px;font-size:13px;margin-left:4px!important}
 }
-@media (min-width:1001px) and (max-width:1100px){
-header{padding:10px 10px!important;gap:6px!important}
-header>a img{height:50px!important}
-header nav a.nl{font-size:13px;padding:9px 4px}
-header nav a.btn{padding:10px 12px;font-size:12.5px;margin-left:2px!important}
+@media (min-width:1001px) and (max-width:1140px){
+header{flex-wrap:nowrap!important;gap:6px!important;padding:8px 8px!important}
+header>a{flex:none}
+header>a img{height:46px!important}
+header>a span{display:none!important}
+header nav{flex-wrap:nowrap!important;gap:0!important;white-space:nowrap;margin-left:auto}
+header nav a.nl{font-size:12.5px;padding:8px 3px}
+header nav a.btn{padding:9px 10px;font-size:12px;margin-left:2px!important}
 }
 @media (max-width:1000px){
 header{position:sticky;top:0;flex-wrap:nowrap!important;gap:0!important;padding:8px 16px!important}
@@ -65,7 +68,19 @@ header nav a.nl{min-height:48px;font-size:17px;padding:0 14px}
 header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px}
 }
 </style>
-<style>x-dc{display:block}</style>
+<style>x-dc{display:block}
+.rq-t{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:26px;line-height:1.1}.rq-t span{color:#8E1B16}
+.rq-aviso{font-size:14px;color:#55463A;background:#F1E7D2;border-radius:12px;padding:12px 16px}
+.rq-step{width:48px;height:48px;border-radius:50%;border:1.5px solid #3F5A2E;background:#FBF7EE;color:#2F4522;font-size:24px;font-family:inherit;cursor:pointer}
+.rq-num{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:36px;line-height:1;min-width:40px;text-align:center}
+.rq-in{min-height:48px;box-sizing:border-box;border:1.5px solid #B9A88A;border-radius:12px;padding:10px 14px;font-family:inherit;font-size:16px;background:#FFFFFF;color:#2B2118}
+.rq-chk{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;box-sizing:border-box;min-height:56px;padding:12px 14px;border:1.5px solid #B9A88A;border-radius:14px;background:#FBF7EE;color:#2B2118;font-family:inherit;font-size:15px;cursor:pointer}
+.rq-box{width:26px;height:26px;border-radius:7px;border:2px solid #3F5A2E;background:#FFFFFF;color:#3F5A2E;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;margin-top:1px}
+.rq-link{align-self:flex-start;min-height:44px;border:0;background:none;color:#8E1B16;font-family:inherit;font-size:15px;font-weight:700;text-decoration:underline;cursor:pointer;padding:0 4px}
+.rq-big{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:34px;line-height:1;color:#8E1B16;min-width:28px}
+.rq-ok,.rq-n2,.rq-n3{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.rq-ok{background:#3F5A2E;color:#F6EFE2}.rq-n2{border:2px solid #A3211B;color:#A3211B}.rq-n3{border:2px solid #B9A88A}
+</style>
 <script src="dc-lite.js"></script>
 </head>
 <body>
@@ -88,6 +103,7 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 <a class="nl" href="historia.html">Nossa história</a>
 <a class="nl" href="cafe-colonial.html">Café colonial</a>
 <a class="nl" href="bolos-decorados.html">Bolos decorados</a>
+<a class="nl" href="espaco-kids.html">Espaço kids</a>
 <a class="nl" href="blog.html">Blog</a>
 <a class="nl" href="horarios.html">Horários e como chegar</a>
 <a class="nl" href="reservar-mesa.html" style="background: #EFE5D0">Reservar mesa</a>
@@ -99,7 +115,7 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 <section style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 72px) 32px; display: flex; flex-direction: column; gap: 14px">
 <span style="font-family: 'Great Vibes', cursive; font-size: 40px; color: #A3211B; line-height: 1">Sem surpresa na porta</span>
 <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(40px, 5.2vw, 66px); line-height: 1.05; letter-spacing: -.01em; max-width: 860px">Reserve a sua mesa</h1>
-<p style="margin: 0; font-size: 18px; color: #55463A; max-width: 700px">Escolha o dia, o horário e quantas pessoas vão. Nossa equipe confirma pelo WhatsApp e a sua mesa fica esperando por você.</p>
+<p style="margin: 0; font-size: 18px; color: #55463A; max-width: 720px">Trabalhamos com reservas antecipadas e limitadas, para quem deseja garantir uma mesa. Escolha o serviço, o dia e quantas pessoas vão: nossa equipe responde em até 3 horas, pelo seu WhatsApp.</p>
 </section>
 
 <section style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: 16px clamp(20px, 5vw, 72px) clamp(48px, 7vw, 88px); display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: flex-start">
@@ -107,60 +123,99 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 <div style="flex: 1 1 520px; min-width: 0; max-width: 760px; box-sizing: border-box; background: #FFFFFF; border: 1.5px solid #E6DAC3; border-radius: 22px; padding: clamp(22px, 3vw, 36px); box-shadow: 0 14px 40px rgba(43,33,24,.10)">
 
 <sc-if value="{{isForm}}" hint-placeholder-val="{{true}}">
-<div style="display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 28px">
+
 <div style="display: flex; flex-direction: column; gap: 12px">
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 26px; line-height: 1.1"><span style="color: #8E1B16">1.</span> Quando você quer vir?</div>
+<div class="rq-t"><span>1.</span> O que você quer reservar?</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{servs}}" as="v" hint-placeholder-count="3">
+<button type="button" onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="{{v.estilo}}"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 24px; line-height: 1.1">{{v.nome}} · {{v.hora}}</span><span style="font-size: 14px; opacity: .85">{{v.quando}}</span></button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="rq-t"><span>2.</span> Em que dia?</div>
+<sc-if value="{{semServ}}" hint-placeholder-val="{{false}}"><span class="rq-aviso">Escolha o que quer reservar para ver as datas.</span></sc-if>
+<sc-if value="{{carregando}}" hint-placeholder-val="{{false}}"><span class="rq-aviso">Carregando as datas…</span></sc-if>
+<sc-if value="{{falhaDatas}}" hint-placeholder-val="{{false}}"><span class="rq-aviso">Não conseguimos carregar as datas agora. Atualize a página ou fale com a equipe pelo WhatsApp.</span></sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <sc-for list="{{dias}}" as="d" hint-placeholder-count="6">
-<button type="button" onClick="{{d.pick}}" aria-label="{{d.lbl}}" style="{{d.estilo}}"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase">{{d.sem}}</span><span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 28px; line-height: 1">{{d.num}}</span><span style="font-size: 12px">{{d.mes}}</span></button>
+<button type="button" onClick="{{d.pick}}" aria-label="{{d.lbl}}" aria-pressed="{{d.on}}" style="{{d.estilo}}"><span style="font-size: 12px; letter-spacing: .1em; text-transform: uppercase">{{d.sem}}</span><span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 28px; line-height: 1">{{d.num}}</span><span style="font-size: 12px">{{d.mes}}</span><span style="font-size: 11px; font-weight: 700">{{d.nota}}</span></button>
 </sc-for>
 </div>
-<span style="font-size: 13px; color: #55463A">Atendemos de quarta a domingo. Aos sábados e domingos, o café colonial é servido pela manhã.</span>
-</div>
-
-<div style="display: flex; flex-direction: column; gap: 12px">
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 26px; line-height: 1.1"><span style="color: #8E1B16">2.</span> Em qual horário?</div>
-<sc-if value="{{semDia}}" hint-placeholder-val="{{false}}"><span style="font-size: 14px; color: #55463A; background: #F1E7D2; border-radius: 12px; padding: 12px 16px">Escolha um dia para ver os horários.</span></sc-if>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<sc-for list="{{horas}}" as="h" hint-placeholder-count="6">
-<button type="button" onClick="{{h.pick}}" style="{{h.estilo}}">{{h.txt}}</button>
-</sc-for>
-</div>
-</div>
-
-<div style="display: flex; flex-direction: column; gap: 12px">
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 26px; line-height: 1.1"><span style="color: #8E1B16">3.</span> Quantas pessoas?</div>
-<div style="display: flex; align-items: center; gap: 16px">
-<button type="button" aria-label="Diminuir número de pessoas" onClick="{{menos}}" style="width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #3F5A2E; background: #FBF7EE; color: #2F4522; font-size: 24px; font-family: inherit; cursor: pointer">−</button>
-<span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 36px; line-height: 1; min-width: 40px; text-align: center">{{pessoas}}</span>
-<button type="button" aria-label="Aumentar número de pessoas" onClick="{{mais}}" style="width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #3F5A2E; background: #FBF7EE; color: #2F4522; font-size: 24px; font-family: inherit; cursor: pointer">+</button>
-</div>
-<span style="font-size: 13px; color: #55463A">Para grupos grandes, a equipe combina o melhor horário com você.</span>
+<sc-if value="{{temMais}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{verMais}}" class="rq-link">Ver mais datas</button></sc-if>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 14px">
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 26px; line-height: 1.1"><span style="color: #8E1B16">4.</span> Seus dados</div>
+<div class="rq-t"><span>3.</span> Quantas pessoas?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 700">Adultos</span>
+<div style="display: flex; align-items: center; gap: 14px">
+<button type="button" aria-label="Menos um adulto" onClick="{{menosA}}" class="rq-step">−</button>
+<span class="rq-num" aria-live="polite">{{adultos}}</span>
+<button type="button" aria-label="Mais um adulto" onClick="{{maisA}}" class="rq-step">+</button>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 700">Crianças</span>
+<div style="display: flex; align-items: center; gap: 14px">
+<button type="button" aria-label="Menos uma criança" onClick="{{menosC}}" class="rq-step">−</button>
+<span class="rq-num" aria-live="polite">{{criancas}}</span>
+<button type="button" aria-label="Mais uma criança" onClick="{{maisC}}" class="rq-step">+</button>
+</div></div>
+</div>
+<span style="font-size: 13px; color: #55463A">Total: <b>{{total}}</b> pessoa(s). Cada reserva comporta até 30 pessoas; para grupos maiores, fale com a equipe pelo WhatsApp.</span>
+<sc-if value="{{poucasVagas}}" hint-placeholder-val="{{false}}"><span class="rq-aviso">Restam poucos lugares nesse dia ({{vagas}}). Se o seu grupo for maior, fale com a equipe.</span></sc-if>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="rq-t"><span>4.</span> Onde você prefere sentar?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{areas}}" as="a" hint-placeholder-count="4">
+<button type="button" onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="{{a.estilo}}">{{a.txt}}</button>
+</sc-for>
+</div>
+<span style="font-size: 13px; color: #55463A">É um pedido de preferência: a equipe confirma conforme a disponibilidade das mesas.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="rq-t"><span>5.</span> Conte um pouco mais</div>
+<button type="button" role="checkbox" aria-checked="{{festaOn}}" onClick="{{togFesta}}" class="rq-chk"><span class="rq-box">{{festaBox}}</span><span><b>É aniversário ou comemoração?</b><br><span style="font-size: 13px; color: #55463A">Podemos combinar a decoração com você. Não é permitida a entrada de alimentos e bebidas de fora, incluindo bolos e doces.</span></span></button>
+<button type="button" role="checkbox" aria-checked="{{mobOn}}" onClick="{{togMob}}" class="rq-chk"><span class="rq-box">{{mobBox}}</span><span><b>Alguém usa cadeira de rodas ou tem mobilidade reduzida?</b><br><span style="font-size: 13px; color: #55463A">Assim já deixamos uma mesa de fácil acesso preparada.</span></span></button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="rq-t"><span>6.</span> Seus dados</div>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
 <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px">
 <label for="r-nome" style="font-size: 14px; font-weight: 700">Seu nome</label>
-<input id="r-nome" type="text" value="{{nome}}" onChange="{{setNome}}" autocomplete="off" style="min-height: 48px; box-sizing: border-box; border: 1.5px solid #B9A88A; border-radius: 12px; padding: 10px 14px; font-family: inherit; font-size: 16px; background: #FFFFFF; color: #2B2118">
+<input id="r-nome" type="text" value="{{nome}}" onChange="{{setNome}}" autocomplete="off" class="rq-in">
 </div>
 <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px">
 <label for="r-fone" style="font-size: 14px; font-weight: 700">Seu WhatsApp (com DDD)</label>
-<input id="r-fone" type="text" inputmode="tel" value="{{fone}}" onChange="{{setFone}}" placeholder="(19) 9 0000-0000" autocomplete="off" style="min-height: 48px; box-sizing: border-box; border: 1.5px solid #B9A88A; border-radius: 12px; padding: 10px 14px; font-family: inherit; font-size: 16px; background: #FFFFFF; color: #2B2118">
+<input id="r-fone" type="text" inputmode="tel" value="{{fone}}" onChange="{{setFone}}" placeholder="(19) 9 0000-0000" autocomplete="off" class="rq-in">
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <label for="r-obs" style="font-size: 14px; font-weight: 700">Alguma observação? <span style="font-weight: 400; color: #55463A">(opcional)</span></label>
-<input id="r-obs" type="text" value="{{obs}}" onChange="{{setObs}}" placeholder="Aniversário, cadeirinha de bebê, restrição alimentar..." autocomplete="off" style="min-height: 48px; box-sizing: border-box; border: 1.5px solid #B9A88A; border-radius: 12px; padding: 10px 14px; font-family: inherit; font-size: 16px; background: #FFFFFF; color: #2B2118">
+<input id="r-obs" type="text" value="{{obs}}" onChange="{{setObs}}" placeholder="Cadeirinha de bebê, horário de chegada, pedido especial..." autocomplete="off" class="rq-in">
 </div>
 </div>
 
-<sc-if value="{{erro}}" hint-placeholder-val="{{false}}"><div style="font-size: 14px; color: #8E1B16; font-weight: 700; background: #F8E6E2; border-radius: 12px; padding: 12px 16px">{{erro}}</div></sc-if>
+<div style="background: #F1E7D2; border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<b style="font-size: 15px">Antes de pedir, é bom saber</b>
+<span>✅ A reserva é garantida com um <b>sinal de R$ 50,00 via Pix</b>, que é <b>integralmente descontado do consumo</b> no dia da visita.</span>
+<span>⏱️ Tolerância de <b>até 30 minutos</b> após o horário. Depois disso, a reserva é cancelada e a mesa passa para o atendimento por ordem de chegada.</span>
+<span>⚠️ Em caso de desistência ou ausência sem aviso prévio, o sinal não é reembolsado.</span>
+<span>💰 Os valores do cardápio (café colonial, almoço e à la carte) podem mudar até a data da visita.</span>
+<span>🎂 Não permitimos a entrada de alimentos e bebidas de fora, incluindo bolos, doces e itens de comemoração.</span>
+<button type="button" role="checkbox" aria-checked="{{aceitoOn}}" onClick="{{togAceito}}" class="rq-chk" style="margin-top: 6px; background: #FFFFFF"><span class="rq-box">{{aceitoBox}}</span><span><b>Li e concordo com as regras da reserva</b></span></button>
+</div>
+
+<sc-if value="{{erro}}" hint-placeholder-val="{{false}}"><div role="alert" style="font-size: 14px; color: #8E1B16; font-weight: 700; background: #F8E6E2; border-radius: 12px; padding: 12px 16px">{{erro}}</div></sc-if>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
 <button type="button" onClick="{{pedir}}" style="min-height: 54px; border: 0; border-radius: 999px; background: #A3211B; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Pedir reserva</button>
-<span style="font-size: 13px; color: #55463A; text-align: center">A reserva só vale depois da confirmação da nossa equipe, enviada para o seu WhatsApp.</span>
+<span style="font-size: 13px; color: #55463A; text-align: center">A reserva só vale depois da confirmação da nossa equipe, com o pagamento do sinal.</span>
 </div>
 </div>
 </sc-if>
@@ -168,18 +223,18 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 <sc-if value="{{isPend}}" hint-placeholder-val="{{false}}">
 <div style="display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; align-items: center; gap: 14px">
-<span style="width: 56px; height: 56px; border-radius: 50%; background: #F1E7D2; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8E1B16" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #F1E7D2; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8E1B16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
 <div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px; line-height: 1.1">Pedido recebido, {{meuNome}}!</div>
 </div>
 <div style="background: #F1E7D2; border-radius: 16px; padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 15px">
-<span><b>{{meuDia}}</b> às <b>{{meuHora}}</b></span><span><b>{{meuPessoas}}</b> pessoa(s)</span><span style="color: #55463A">Pedido {{meuCod}}</span>
+<span><b>{{meuServ}}</b></span><span><b>{{meuDia}}</b> às <b>{{meuHora}}</b></span><span><b>{{meuPessoas}}</b> pessoa(s)</span><span style="color: #55463A">Pedido {{meuCod}}</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
-<div style="display: flex; align-items: center; gap: 12px"><span style="width: 26px; height: 26px; border-radius: 50%; background: #3F5A2E; color: #F6EFE2; display: flex; align-items: center; justify-content: center; font-size: 14px; flex: none">✓</span>Pedido enviado para a equipe</div>
-<div style="display: flex; align-items: center; gap: 12px"><span style="width: 26px; height: 26px; border-radius: 50%; border: 2px solid #A3211B; color: #A3211B; display: flex; align-items: center; justify-content: center; font-size: 12px; flex: none">2</span><b>A equipe confirma no seu WhatsApp</b></div>
-<div style="display: flex; align-items: center; gap: 12px; color: #55463A"><span style="width: 26px; height: 26px; border-radius: 50%; border: 2px solid #B9A88A; display: flex; align-items: center; justify-content: center; font-size: 12px; flex: none">3</span>Sua mesa fica reservada</div>
+<div style="display: flex; align-items: center; gap: 12px"><span class="rq-ok">✓</span>Pedido enviado para a equipe</div>
+<div style="display: flex; align-items: center; gap: 12px"><span class="rq-n2">2</span><b>Em até 3 horas, a equipe chama você no WhatsApp e envia a chave Pix do sinal de R$ 50,00</b></div>
+<div style="display: flex; align-items: center; gap: 12px; color: #55463A"><span class="rq-n3">3</span>Com o sinal pago, a sua reserva é confirmada</div>
 </div>
-<div style="font-size: 14px; color: #55463A">Costumamos responder em poucas horas, dentro do horário de funcionamento. Se for para os próximos dias, avise a equipe para agilizar:</div>
+<div style="font-size: 14px; color: #55463A">Se for para os próximos dias, avise a equipe para agilizar:</div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a class="btn" href="https://wa.me/message/5DKFRZGZQELSH1">Avisar a equipe no WhatsApp</a>
 <button type="button" onClick="{{reiniciar}}" style="min-height: 48px; padding: 0 22px; border: 1.5px solid #2B2118; border-radius: 999px; background: #FBF7EE; color: #2B2118; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Fazer outro pedido</button>
@@ -194,11 +249,11 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 <div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px; line-height: 1.1">Reserva confirmada, {{meuNome}}!</div>
 </div>
 <div style="background: #3F5A2E; color: #F6EFE2; border-radius: 16px; padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 15px">
-<span><b>{{meuDia}}</b> às <b>{{meuHora}}</b></span><span><b>{{meuPessoas}}</b> pessoa(s)</span><span style="color: #E3EAD6">Reserva {{meuCod}}</span>
+<span><b>{{meuServ}}</b></span><span><b>{{meuDia}}</b> às <b>{{meuHora}}</b></span><span><b>{{meuPessoas}}</b> pessoa(s)</span><span style="color: #E3EAD6">Reserva {{meuCod}}</span>
 </div>
 <div style="background: #E9E2D3; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 13px; font-weight: 700; border-bottom: 1px solid #CDBFA5; padding-bottom: 8px">WhatsApp · Café do Bosque Maria's</div>
-<div style="align-self: flex-start; max-width: 92%; background: #FFFFFF; border-radius: 4px 14px 14px 14px; padding: 10px 14px; font-size: 14px">{{meuMsg}}</div>
+<div style="align-self: flex-start; max-width: 92%; background: #FFFFFF; border-radius: 4px 14px 14px 14px; padding: 10px 14px; font-size: 14px; white-space: pre-line">{{meuMsg}}</div>
 </div>
 <button type="button" onClick="{{reiniciar}}" style="align-self: flex-start; min-height: 48px; padding: 0 22px; border: 1.5px solid #2B2118; border-radius: 999px; background: #FBF7EE; color: #2B2118; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Fazer outra reserva</button>
 </div>
@@ -206,12 +261,12 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 
 <sc-if value="{{isCanc}}" hint-placeholder-val="{{false}}">
 <div style="display: flex; flex-direction: column; gap: 20px">
-<div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px; line-height: 1.1">Não conseguimos esse horário, {{meuNome}}</div>
+<div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px; line-height: 1.1">Não conseguimos essa data, {{meuNome}}</div>
 <div style="background: #E9E2D3; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
 <div style="font-size: 13px; font-weight: 700; border-bottom: 1px solid #CDBFA5; padding-bottom: 8px">WhatsApp · Café do Bosque Maria's</div>
 <div style="align-self: flex-start; max-width: 92%; background: #FFFFFF; border-radius: 4px 14px 14px 14px; padding: 10px 14px; font-size: 14px">{{meuMsg}}</div>
 </div>
-<button type="button" onClick="{{reiniciar}}" style="align-self: flex-start; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: #A3211B; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Escolher outro horário</button>
+<button type="button" onClick="{{reiniciar}}" style="align-self: flex-start; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: #A3211B; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Escolher outra data</button>
 </div>
 </sc-if>
 
@@ -219,17 +274,16 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 
 <div style="flex: 1 1 320px; min-width: 0; max-width: 460px; display: flex; flex-direction: column; gap: 14px">
 <span style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #8E1B16; font-weight: 700">Como funciona</span>
-<div style="display: flex; gap: 16px; align-items: flex-start; background: #F1E7D2; border-radius: 16px; padding: 20px 22px"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 34px; line-height: 1; color: #8E1B16; min-width: 28px">1</span><div><div style="font-weight: 700; font-size: 17px">Você escolhe dia e horário</div><div style="font-size: 15px; color: #55463A">Leva menos de um minuto, direto do celular.</div></div></div>
-<div style="display: flex; gap: 16px; align-items: flex-start; background: #F1E7D2; border-radius: 16px; padding: 20px 22px"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 34px; line-height: 1; color: #8E1B16; min-width: 28px">2</span><div><div style="font-weight: 700; font-size: 17px">A equipe confirma no WhatsApp</div><div style="font-size: 15px; color: #55463A">Você recebe uma mensagem com os detalhes da reserva.</div></div></div>
-<div style="display: flex; gap: 16px; align-items: flex-start; background: #F1E7D2; border-radius: 16px; padding: 20px 22px"><span style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 34px; line-height: 1; color: #8E1B16; min-width: 28px">3</span><div><div style="font-weight: 700; font-size: 17px">É só chegar</div><div style="font-size: 15px; color: #55463A">Apresente o seu nome na recepção. Se mudar o plano, avise a gente pela mesma conversa.</div></div></div>
+<div style="display: flex; gap: 16px; align-items: flex-start; background: #F1E7D2; border-radius: 16px; padding: 20px 22px"><span class="rq-big">1</span><div><div style="font-weight: 700; font-size: 17px">Você faz o pedido aqui</div><div style="font-size: 15px; color: #55463A">Escolha o serviço, o dia e quantas pessoas vão. Leva menos de um minuto.</div></div></div>
+<div style="display: flex; gap: 16px; align-items: flex-start; background: #F1E7D2; border-radius: 16px; padding: 20px 22px"><span class="rq-big">2</span><div><div style="font-weight: 700; font-size: 17px">A equipe chama no WhatsApp</div><div style="font-size: 15px; color: #55463A">Respondemos em até 3 horas e enviamos a chave Pix do sinal de R$ 50,00.</div></div></div>
+<div style="display: flex; gap: 16px; align-items: flex-start; background: #F1E7D2; border-radius: 16px; padding: 20px 22px"><span class="rq-big">3</span><div><div style="font-weight: 700; font-size: 17px">Sinal pago, reserva confirmada</div><div style="font-size: 15px; color: #55463A">O valor é descontado do seu consumo no dia. É só chegar no horário, com até 30 minutos de tolerância.</div></div></div>
 <div style="background: #FBF7EE; border: 1.5px solid #3F5A2E; border-radius: 16px; padding: 18px 22px; font-size: 15px; display: flex; flex-direction: column; gap: 6px">
 <span style="font-weight: 700">Prefere não reservar?</span>
-<span style="color: #55463A">Sem problema: ao chegar, leia o QR Code na entrada e entre na fila de espera pelo celular.</span>
+<span style="color: #55463A">Também atendemos por ordem de chegada, conforme a disponibilidade de mesas. Ao chegar, leia o QR Code na entrada e entre na fila de espera pelo celular.</span>
 <a href="fila-de-espera.html" style="font-weight: 700">Ver como funciona a fila →</a>
 </div>
 </div>
 </section>
-
 
 
 <footer class="tx" style="background-color: #2B2118; color: #E9DFCB">
@@ -241,7 +295,7 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px">
 <span style="font-weight: 700; color: #FBF7EE">Endereço</span>
-<span>Avenida Cinco, 520<br>Bosque dos Eucaliptos<br>Nova Odessa, SP</span>
+<span>Avenida Cinco, 932<br>Bosque dos Eucaliptos<br>Nova Odessa, SP</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px">
 <span style="font-weight: 700; color: #FBF7EE">Horários</span>
@@ -266,30 +320,32 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 </x-dc>
 <script>
 
-
 const fone10 = (v) => v.replace(/\D/g, '');
 const mask = (v) => { const d = fone10(v).slice(0, 11); if (d.length <= 2) { return d; } if (d.length <= 7) { return '(' + d.slice(0, 2) + ') ' + d.slice(2); } return '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4); };
 const lsGet = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
 const lsSet = (k, v) => { try { if (v) { localStorage.setItem(k, v); } else { localStorage.removeItem(k); } } catch (e) { } };
-const chamar = (url, body) => fetch(body === undefined ? url + (url.indexOf('?') < 0 ? '?' : '&') + '_=' + Date.now() : url, body === undefined ? { cache: 'no-store' } : { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'fetch' }, body: JSON.stringify(body) }).then((r) => r.json().then((j) => { if (!r.ok) { throw new Error(j.erro || 'Algo deu errado. Tente de novo.'); } return j; }));
+const chamar = (url, body) => fetch(body === undefined ? url + (url.indexOf('?') < 0 ? '?' : '&') + '_=' + Date.now() : url, body === undefined ? { cache: 'no-store' } : { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'fetch' }, body: JSON.stringify(body) }).then((r) => r.json().then((j) => { if (!r.ok || j.erro) { throw new Error(j.erro || 'Erro.'); } return j; }));
+const SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const SERV = {
+colonial: { nome: 'Café colonial', hora: '8h', quando: 'Sábados, domingos e feriados' },
+almoco: { nome: 'Almoço', hora: '12h30', quando: 'Sábados e feriados' },
+alacarte: { nome: 'Café à la carte', hora: '15h', quando: 'De quarta a sábado e feriados' }
+};
+const AREAS = [{ k: '', t: 'Sem preferência' }, { k: 'salao', t: 'Salão interno' }, { k: 'externa', t: 'Área externa, entre as árvores' }, { k: 'jardim', t: 'Jardim' }];
+const parte = (iso) => { const p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+const lblData = (iso) => { const d = parte(iso); return SEM[d.getDay()] + ' ' + String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'); };
+const horaTxt = (h) => h.replace(':', 'h').replace('h00', 'h');
 
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-const sem = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
-const mes = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-const base = new Date();
-const dias = [];
-for (let i = 0; dias.length < 8 && i < 40; i++) {
-const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
-const w = d.getDay();
-if (w === 1 || w === 2) { continue; }
-const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-dias.push({ w: w, iso: iso, sem: sem[w], num: d.getDate(), mes: mes[d.getMonth()], lbl: sem[w] + ' ' + String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') });
+this.state = { servs: null, falha: false, serv: '', dia: '', todos: false, adultos: 2, criancas: 0, area: '', festa: false, mob: false, aceito: false,
+nome: '', fone: '', obs: '', erro: '', enviando: false, token: lsGet('cdb_res'), meu: null };
+setTimeout(() => { this.carregarDatas(); this.atualizar(); setInterval(() => this.atualizar(), 8000); }, 0);
 }
-this.state = { open: false, msgs: [{ bot: true, text: 'Oi! Eu sou o Bosquinho, assistente virtual do Café do Bosque Maria\u0027s. Sobre o que você quer saber?' }],
-dias: dias, dia: -1, hora: '', pessoas: 2, nome: '', fone: '', obs: '', erro: '', enviando: false, token: lsGet('cdb_res'), meu: null };
-setTimeout(() => { this.atualizar(); setInterval(() => this.atualizar(), 8000); }, 0);
+carregarDatas() {
+chamar('api/reservas.php?a=dias').then((j) => this.setState({ servs: j.servicos, falha: false })).catch(() => this.setState({ falha: true }));
 }
 atualizar() {
 const s = this.state;
@@ -298,56 +354,58 @@ chamar('api/reservas.php?a=meu&token=' + encodeURIComponent(s.token)).then((m) =
 }
 renderVals() {
 const s = this.state;
-const topics = [
-{ label: 'Horários', text: 'Quarta a sexta: 8h30 às 17h\nSábado: 7h30 às 17h30\nDomingo: 7h30 às 12h30\nSegunda e terça estamos fechados.', href: 'horarios.html', linkLabel: 'Ver todos os horários' },
-{ label: 'Valores do café colonial', text: 'Adulto: R$ 75,00\nCriança de 5 a 10 anos: R$ 45,00\nIdoso a partir de 75 anos: R$ 45,00\nBariátrica, com carteirinha: R$ 55,00\nSão mais de 60 itens, com bebidas inclusas.', href: 'cafe-colonial.html', linkLabel: 'Conhecer o café colonial' },
-{ label: 'Quando tem café colonial?', text: 'Aos sábados e domingos, das 7h30 às 12h30, e também nos feriados.', href: 'cafe-colonial.html', linkLabel: 'Ver detalhes' },
-{ label: 'Como chegar', text: 'Estamos na Avenida Cinco, 520, no Bosque dos Eucaliptos, em Nova Odessa.', href: 'https://maps.app.goo.gl/G3EwEH6C3pj4SuEk9', linkLabel: 'Abrir rota no Google Maps' },
-{ label: 'Bolos decorados', text: 'Os bolos decorados são feitos à mão pela Gabi. Para encomendar, fale com a equipe pelo WhatsApp e conte o tema e a data da comemoração.', href: 'bolos-decorados.html', linkLabel: 'Ver bolos decorados' },
-{ label: 'Reservar mesa', text: 'Para garantir uma mesa em um dia e horário, peça a sua reserva na aba Reservar mesa. A nossa equipe confirma pelo seu WhatsApp.', href: 'reservar-mesa.html', linkLabel: 'Reservar mesa' },
-{ label: 'Fila de espera', text: 'Sem reserva? Ao chegar, leia o QR Code na entrada, entre na fila pelo celular e acompanhe a sua posição. A gente avisa no WhatsApp quando a mesa estiver pronta.', href: 'fila-de-espera.html', linkLabel: 'Ver como funciona' },
-{ label: 'Encomendas', text: 'Para encomendas dos nossos produtos, pedimos dois dias úteis de antecedência. Você combina tudo com a equipe pelo WhatsApp.', href: 'https://wa.me/message/5DKFRZGZQELSH1', linkLabel: 'Fazer encomenda no WhatsApp' },
-{ label: 'Falar com uma pessoa', text: 'Claro! A nossa equipe atende você pelo WhatsApp.', href: 'https://wa.me/message/5DKFRZGZQELSH1', linkLabel: 'Abrir o WhatsApp' }
-];
-const pad = (n) => String(n).padStart(2, '0');
-const chip = (on) => 'min-height: 44px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; border: 1.5px solid ' + (on ? '#3F5A2E' : '#B9A88A') + '; background: ' + (on ? '#3F5A2E' : '#FBF7EE') + '; color: ' + (on ? '#F6EFE2' : '#2F4522');
-const diaSel = s.dia >= 0 ? s.dias[s.dia] : null;
-const horasDe = (w) => { const a = []; const ini = (w === 6 || w === 0) ? 480 : 540; const fim = w === 0 ? 720 : (w === 6 ? 990 : 960); for (let m = ini; m <= fim; m += 30) { a.push(pad(Math.floor(m / 60)) + ':' + pad(m % 60)); } return a; };
+const caixa = (on, tam) => 'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: ' + tam + 'px; padding: 8px 14px; border-radius: 16px; font-family: inherit; cursor: pointer; border: 1.5px solid ' + (on ? '#3F5A2E' : '#B9A88A') + '; background: ' + (on ? '#3F5A2E' : '#FBF7EE') + '; color: ' + (on ? '#F6EFE2' : '#2B2118');
+const chip = (on) => 'min-height: 44px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; border: 1.5px solid ' + (on ? '#3F5A2E' : '#B9A88A') + '; background: ' + (on ? '#3F5A2E' : '#FBF7EE') + '; color: ' + (on ? '#F6EFE2' : '#2B2118');
+const sv = s.servs && s.serv ? s.servs[s.serv] : null;
+const todosDias = sv ? sv.dias : [];
+const mostra = s.todos ? todosDias : todosDias.slice(0, 12);
+const diaSel = todosDias.find((d) => d.data === s.dia) || null;
+const total = s.adultos + s.criancas;
+const vagas = diaSel ? diaSel.vagas : 0;
 const meu = s.meu;
-const lblData = (iso) => { const p = iso.split('-'); const d = new Date(+p[0], +p[1] - 1, +p[2]); return ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][d.getDay()] + ' ' + p[2] + '/' + p[1]; };
-const msgConf = (r) => 'Oi, ' + r.nome.split(' ')[0] + '! Sua reserva no Café do Bosque Maria\u0027s está confirmada: ' + lblData(r.data) + ', às ' + r.hora + ', para ' + r.pessoas + ' pessoa(s). Qualquer imprevisto, é só avisar por aqui. Esperamos você!';
-const msgNao = (r) => 'Oi, ' + r.nome.split(' ')[0] + '! Infelizmente não conseguimos confirmar ' + lblData(r.data) + ' às ' + r.hora + '. Podemos tentar outro horário? Responda por aqui e a gente combina.';
 const sttu = meu ? meu.status : '';
+const nomeServ = (m) => (SERV[m.servico] || { nome: 'Reserva' }).nome;
+const msgConf = (r) => 'Sua reserva foi confirmada!\n\nAguardamos você no dia ' + lblData(r.data) + ', às ' + horaTxt(r.hora) + ', para ' + nomeServ(r) + '.\n\n📍 Quantidade de pessoas: ' + r.pessoas + '\n\n🎉 Caso haja decoração previamente combinada, você poderá chegar alguns minutos antes, conforme alinhado.\n\n✅ Recebemos a confirmação da sua reserva mediante o pagamento do sinal via Pix. Esse valor será descontado do consumo no dia da visita.\n\nEstamos muito felizes em recebê-los e esperamos proporcionar um momento especial para você e sua família! 🤎☕🍃';
+const msgNao = (r) => 'Oi, ' + r.nome.split(' ')[0] + '! Infelizmente não conseguimos confirmar ' + lblData(r.data) + ' às ' + horaTxt(r.hora) + '. Podemos tentar outra data? Responda por aqui e a gente combina. 🤎';
+const box = (on) => (on ? '✓' : '');
 return {
 isForm: !meu, isPend: sttu === 'pendente', isConf: sttu === 'confirmada', isCanc: sttu === 'cancelada' || sttu === 'sem_vaga',
-dias: s.dias.map((d, i) => ({ sem: d.sem, num: d.num, mes: d.mes, lbl: d.lbl, estilo: 'display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 72px; min-height: 76px; padding: 8px 10px; border-radius: 16px; font-family: inherit; cursor: pointer; border: 1.5px solid ' + (s.dia === i ? '#3F5A2E' : '#B9A88A') + '; background: ' + (s.dia === i ? '#3F5A2E' : '#FBF7EE') + '; color: ' + (s.dia === i ? '#F6EFE2' : '#2B2118'), pick: () => this.setState({ dia: i, hora: '', erro: '' }) })),
-semDia: !diaSel,
-horas: diaSel ? horasDe(diaSel.w).map((h) => ({ txt: h, estilo: chip(s.hora === h), pick: () => this.setState({ hora: h, erro: '' }) })) : [],
-pessoas: s.pessoas, nome: s.nome, fone: s.fone, obs: s.obs, erro: s.erro,
+servs: Object.keys(SERV).map((k) => ({ nome: SERV[k].nome, hora: SERV[k].hora, quando: SERV[k].quando, on: s.serv === k ? 'true' : 'false', estilo: caixa(s.serv === k, 70) + '; align-items: flex-start; text-align: left', pick: () => this.setState({ serv: k, dia: '', todos: false, erro: '' }) })),
+semServ: !s.serv, carregando: !!s.serv && !s.servs && !s.falha, falhaDatas: s.falha && !!s.serv,
+dias: mostra.map((d) => { const dt = parte(d.data); const lotado = d.vagas < 1; const on = s.dia === d.data; return { sem: SEM[dt.getDay()], num: dt.getDate(), mes: MES[dt.getMonth()], lbl: lblData(d.data) + (lotado ? ' (lotado)' : ''), nota: lotado ? 'lotado' : (d.feriado ? 'feriado' : ''), on: on ? 'true' : 'false', estilo: caixa(on, 80) + '; min-width: 76px' + (lotado ? '; opacity: .45; cursor: not-allowed' : ''), pick: () => { if (!lotado) { this.setState({ dia: d.data, erro: '' }); } } }; }),
+temMais: !s.todos && todosDias.length > 12, verMais: () => this.setState({ todos: true }),
+adultos: s.adultos, criancas: s.criancas, total: total,
+menosA: () => this.setState({ adultos: Math.max(1, s.adultos - 1) }), maisA: () => this.setState({ adultos: Math.min(30 - s.criancas, s.adultos + 1) }),
+menosC: () => this.setState({ criancas: Math.max(0, s.criancas - 1) }), maisC: () => this.setState({ criancas: Math.min(30 - s.adultos, s.criancas + 1) }),
+poucasVagas: !!diaSel && vagas < 30, vagas: vagas,
+areas: AREAS.map((a) => ({ txt: a.t, on: s.area === a.k ? 'true' : 'false', estilo: chip(s.area === a.k), pick: () => this.setState({ area: a.k }) })),
+festaOn: s.festa ? 'true' : 'false', festaBox: box(s.festa), togFesta: () => this.setState({ festa: !s.festa }),
+mobOn: s.mob ? 'true' : 'false', mobBox: box(s.mob), togMob: () => this.setState({ mob: !s.mob }),
+aceitoOn: s.aceito ? 'true' : 'false', aceitoBox: box(s.aceito), togAceito: () => this.setState({ aceito: !s.aceito, erro: '' }),
+nome: s.nome, fone: s.fone, obs: s.obs, erro: s.erro,
 setNome: (e) => this.setState({ nome: e.target.value, erro: '' }),
 setFone: (e) => this.setState({ fone: mask(e.target.value), erro: '' }),
 setObs: (e) => this.setState({ obs: e.target.value }),
-menos: () => this.setState({ pessoas: Math.max(1, s.pessoas - 1) }),
-mais: () => this.setState({ pessoas: Math.min(30, s.pessoas + 1) }),
 pedir: () => {
 if (s.enviando) { return; }
+if (!s.serv) { this.setState({ erro: 'Escolha o que você quer reservar.' }); return; }
 if (!diaSel) { this.setState({ erro: 'Escolha o dia da sua reserva.' }); return; }
-if (!s.hora) { this.setState({ erro: 'Escolha o horário.' }); return; }
+if (total > vagas) { this.setState({ erro: 'Nesse dia restam ' + vagas + ' lugares. Escolha outra data ou fale com a equipe.' }); return; }
 if (!s.nome.trim()) { this.setState({ erro: 'Digite o seu nome.' }); return; }
-if (fone10(s.fone).length < 10) { this.setState({ erro: 'Digite o seu WhatsApp com DDD, para a equipe confirmar com você.' }); return; }
+if (fone10(s.fone).length < 10) { this.setState({ erro: 'Digite o seu WhatsApp com DDD, para a equipe falar com você.' }); return; }
+if (!s.aceito) { this.setState({ erro: 'Marque que leu e concorda com as regras da reserva.' }); return; }
 this.setState({ enviando: true, erro: '' });
-chamar('api/reservas.php?a=criar', { data: diaSel.iso, hora: s.hora, pessoas: s.pessoas, nome: s.nome.trim(), fone: s.fone, obs: s.obs.trim() }).then((m) => {
+chamar('api/reservas.php?a=criar', { servico: s.serv, data: diaSel.data, adultos: s.adultos, criancas: s.criancas, area: s.area, festa: s.festa, mobilidade: s.mob, nome: s.nome.trim(), fone: s.fone, obs: s.obs.trim() }).then((m) => {
 lsSet('cdb_res', m.token);
 this.setState({ token: m.token, meu: m, enviando: false });
-}).catch((e) => this.setState({ enviando: false, erro: e.message }));
+}).catch((e) => { this.setState({ enviando: false, erro: e.message }); this.carregarDatas(); });
 },
-reiniciar: () => { lsSet('cdb_res', ''); this.setState({ token: '', meu: null, dia: -1, hora: '', pessoas: 2, nome: '', fone: '', obs: '', erro: '' }); },
-meuNome: meu ? meu.nome.split(' ')[0] : '', meuDia: meu ? lblData(meu.data) : '', meuHora: meu ? meu.hora : '', meuPessoas: meu ? meu.pessoas : '', meuCod: meu ? meu.cod : '',
+reiniciar: () => { lsSet('cdb_res', ''); this.setState({ token: '', meu: null, serv: '', dia: '', todos: false, adultos: 2, criancas: 0, area: '', festa: false, mob: false, aceito: false, nome: '', fone: '', obs: '', erro: '' }); this.carregarDatas(); },
+meuNome: meu ? meu.nome.split(' ')[0] : '', meuServ: meu ? nomeServ(meu) : '', meuDia: meu ? lblData(meu.data) : '', meuHora: meu ? horaTxt(meu.hora) : '', meuPessoas: meu ? meu.pessoas : '', meuCod: meu ? meu.cod : '',
 meuMsg: meu ? (sttu === 'confirmada' ? msgConf(meu) : msgNao(meu)) : ''
 };
 }
 }
-
 
 DCLogic.mount(Component);
 </script>

@@ -183,6 +183,8 @@ function desenhaFila(){
   });
 }
 var NOMES={pendente:'Aguardando',confirmada:'Confirmada',sem_vaga:'Sem vaga',cancelada:'Cancelada'};
+var SERV={colonial:'Café colonial',almoco:'Almoço',alacarte:'Café à la carte'};
+var AREAS={salao:'Salão interno',externa:'Área externa, entre as árvores',jardim:'Jardim'};
 function desenhaRes(){
   var d=ST.res;if(!d)return;
   var pend=d.itens.filter(function(r){return r.status==='pendente';}).length;
@@ -198,19 +200,28 @@ function desenhaRes(){
     var c=el('div','card');
     c.appendChild(el('div','senha',r.hora));
     var i=el('div','info');var nm=el('div','nm',r.nome+' · '+r.pessoas+(r.pessoas===1?' pessoa':' pessoas'));i.appendChild(nm);
+    var sv=SERV[r.servico]||'Reserva';
+    var det=[sv];
+    if(r.criancas>0)det.push(r.adultos+' adulto(s) + '+r.criancas+' criança(s)');
+    if(r.area)det.push(AREAS[r.area]||r.area);
+    i.appendChild(el('div','sub',det.join(' · ')));
+    var avisos=[];if(r.festa)avisos.push('🎉 Aniversário/comemoração');if(r.mobilidade)avisos.push('♿ Mobilidade reduzida / cadeira de rodas');
+    if(avisos.length){var av=el('div','sub',avisos.join(' · '));av.style.fontWeight='700';i.appendChild(av);}
     i.appendChild(el('div','sub',r.cod+' · '+fmtFone(r.fone)+(r.obs?' · '+r.obs:'')));
     var bd=el('span','badge b-'+r.status,NOMES[r.status]||r.status);bd.style.marginTop='6px';i.appendChild(bd);
     c.appendChild(i);
     var a=el('div','acts');
     var dia=dataBr(r.data);
+    var quando=dia+', às '+r.hora.replace(':','h').replace('h00','h')+' ('+sv+')';
     if(r.status==='pendente'){
-      var ok=el('button','btn','Confirmar');ok.onclick=acao('res_confirmar',r.id);a.appendChild(ok);
+      var pz=el('a','btn zap','Pedir sinal no WhatsApp');pz.target='_blank';pz.rel='noopener';pz.href=wa(r.fone,'Oi, '+primeiro(r.nome)+'! Recebemos o seu pedido de reserva no Café do Bosque Maria\u0027s: '+quando+', para '+r.pessoas+' pessoa(s).\n\nPara confirmar, solicitamos um sinal de R$ 50,00 via Pix. Esse valor será integralmente descontado do consumo no dia da visita. Vou te enviar a chave Pix por aqui, tudo bem? 🤎');a.appendChild(pz);
+      var ok=el('button','btn','Confirmar (sinal pago)');ok.onclick=acao('res_confirmar',r.id);a.appendChild(ok);
       var no=el('button','btn out','Sem vaga');no.onclick=acao('res_semvaga',r.id);a.appendChild(no);
     }else if(r.status==='confirmada'){
-      var z=el('a','btn zap','Avisar no WhatsApp');z.target='_blank';z.rel='noopener';z.href=wa(r.fone,'Oi, '+primeiro(r.nome)+'! Sua reserva no Café do Bosque Maria\u0027s está confirmada: '+dia+', às '+r.hora+', para '+r.pessoas+' pessoa(s). Qualquer imprevisto, é só avisar por aqui. Esperamos você!');a.appendChild(z);
+      var z=el('a','btn zap','Avisar no WhatsApp');z.target='_blank';z.rel='noopener';z.href=wa(r.fone,'Sua reserva foi confirmada!\n\nAguardamos você no dia '+dia+', às '+r.hora.replace(':','h').replace('h00','h')+', para '+sv+'.\n\n📍 Quantidade de pessoas: '+r.pessoas+'\n\n🎉 Caso haja decoração previamente combinada, você poderá chegar alguns minutos antes, conforme alinhado.\n\n✅ Recebemos a confirmação da sua reserva mediante o pagamento do sinal via Pix. Esse valor será descontado do consumo no dia da visita.\n\nEstamos muito felizes em recebê-los e esperamos proporcionar um momento especial para você e sua família! 🤎☕🍃');a.appendChild(z);
       var cn=el('button','btn out','Cancelar');cn.onclick=acao('res_cancelar',r.id);a.appendChild(cn);
     }else if(r.status==='sem_vaga'){
-      var z2=el('a','btn zap','Avisar no WhatsApp');z2.target='_blank';z2.rel='noopener';z2.href=wa(r.fone,'Oi, '+primeiro(r.nome)+'! Infelizmente não conseguimos confirmar '+dia+' às '+r.hora+'. Podemos tentar outro horário? Responda por aqui e a gente combina.');a.appendChild(z2);
+      var z2=el('a','btn zap','Avisar no WhatsApp');z2.target='_blank';z2.rel='noopener';z2.href=wa(r.fone,'Oi, '+primeiro(r.nome)+'! Infelizmente não conseguimos confirmar '+quando+'. Podemos tentar outra data? Responda por aqui e a gente combina. 🤎');a.appendChild(z2);
     }
     c.appendChild(a);box.appendChild(c);
   });

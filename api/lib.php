@@ -48,6 +48,19 @@ function db(): PDO {
             try { $pdo->exec($sql); } catch (Throwable $e) { /* coluna já existe */ }
         }
         $pdo->exec($v === false ? "INSERT INTO config (k,v) VALUES ('schema_v','2')" : "UPDATE config SET v='2' WHERE k='schema_v'");
+        $v = 2;
+    }
+    // migração v3: reservas por serviço (café colonial, almoço, à la carte), crianças, área, comemoração e mobilidade
+    if ((int)$v < 3) {
+        foreach (["ALTER TABLE reservas ADD COLUMN servico VARCHAR(12) NOT NULL DEFAULT ''",
+                  "ALTER TABLE reservas ADD COLUMN adultos INT NOT NULL DEFAULT 0",
+                  "ALTER TABLE reservas ADD COLUMN criancas INT NOT NULL DEFAULT 0",
+                  "ALTER TABLE reservas ADD COLUMN area VARCHAR(12) NOT NULL DEFAULT ''",
+                  "ALTER TABLE reservas ADD COLUMN festa INT NOT NULL DEFAULT 0",
+                  "ALTER TABLE reservas ADD COLUMN mobilidade INT NOT NULL DEFAULT 0"] as $sql) {
+            try { $pdo->exec($sql); } catch (Throwable $e) { /* coluna já existe */ }
+        }
+        $pdo->exec("UPDATE config SET v='3' WHERE k='schema_v'");
     }
     return $pdo;
 }

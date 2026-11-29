@@ -27,7 +27,7 @@ a.card:hover{border-color:#A3211B;color:#2B2118}
 
 header{z-index:60}
 .mmc,.mmb{display:none}
-@media (min-width:1301px){
+@media (min-width:1401px){
 header{flex-wrap:nowrap!important;gap:12px!important;padding:12px 24px!important}
 header>a{flex:none}
 header>a img{height:66px!important}
@@ -36,7 +36,7 @@ header nav{flex-wrap:nowrap!important;gap:0!important;white-space:nowrap}
 header nav a.nl{font-size:14px;padding:10px 8px}
 header nav a.btn{padding:12px 18px;font-size:14px;margin-left:4px!important}
 }
-@media (min-width:1001px) and (max-width:1300px){
+@media (min-width:1141px) and (max-width:1400px){
 header{flex-wrap:nowrap!important;gap:10px!important;padding:10px 14px!important}
 header>a{flex:none}
 header>a img{height:58px!important}
@@ -45,11 +45,14 @@ header nav{flex-wrap:nowrap!important;gap:0!important;white-space:nowrap;margin-
 header nav a.nl{font-size:13.5px;padding:9px 6px}
 header nav a.btn{padding:10px 14px;font-size:13px;margin-left:4px!important}
 }
-@media (min-width:1001px) and (max-width:1100px){
-header{padding:10px 10px!important;gap:6px!important}
-header>a img{height:50px!important}
-header nav a.nl{font-size:13px;padding:9px 4px}
-header nav a.btn{padding:10px 12px;font-size:12.5px;margin-left:2px!important}
+@media (min-width:1001px) and (max-width:1140px){
+header{flex-wrap:nowrap!important;gap:6px!important;padding:8px 8px!important}
+header>a{flex:none}
+header>a img{height:46px!important}
+header>a span{display:none!important}
+header nav{flex-wrap:nowrap!important;gap:0!important;white-space:nowrap;margin-left:auto}
+header nav a.nl{font-size:12.5px;padding:8px 3px}
+header nav a.btn{padding:9px 10px;font-size:12px;margin-left:2px!important}
 }
 @media (max-width:1000px){
 header{position:sticky;top:0;flex-wrap:nowrap!important;gap:0!important;padding:8px 16px!important}
@@ -88,6 +91,7 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 <a class="nl" href="historia.html">Nossa história</a>
 <a class="nl" href="cafe-colonial.html">Café colonial</a>
 <a class="nl" href="bolos-decorados.html">Bolos decorados</a>
+<a class="nl" href="espaco-kids.html">Espaço kids</a>
 <a class="nl" href="blog.html">Blog</a>
 <a class="nl" href="horarios.html">Horários e como chegar</a>
 <a class="nl" href="reservar-mesa.html">Reservar mesa</a>
@@ -214,7 +218,7 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px">
 <span style="font-weight: 700; color: #FBF7EE">Endereço</span>
-<span>Avenida Cinco, 520<br>Bosque dos Eucaliptos<br>Nova Odessa, SP</span>
+<span>Avenida Cinco, 932<br>Bosque dos Eucaliptos<br>Nova Odessa, SP</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px">
 <span style="font-weight: 700; color: #FBF7EE">Horários</span>
@@ -289,17 +293,6 @@ this.setState({ meu: m, recebidoEm: Date.now(), ultimoStatus: m.status, hora: th
 }
 renderVals() {
 const s = this.state;
-const topics = [
-{ label: 'Horários', text: 'Quarta a sexta: 8h30 às 17h\nSábado: 7h30 às 17h30\nDomingo: 7h30 às 12h30\nSegunda e terça estamos fechados.', href: 'horarios.html', linkLabel: 'Ver todos os horários' },
-{ label: 'Valores do café colonial', text: 'Adulto: R$ 75,00\nCriança de 5 a 10 anos: R$ 45,00\nIdoso a partir de 75 anos: R$ 45,00\nBariátrica, com carteirinha: R$ 55,00\nSão mais de 60 itens, com bebidas inclusas.', href: 'cafe-colonial.html', linkLabel: 'Conhecer o café colonial' },
-{ label: 'Quando tem café colonial?', text: 'Aos sábados e domingos, das 7h30 às 12h30, e também nos feriados.', href: 'cafe-colonial.html', linkLabel: 'Ver detalhes' },
-{ label: 'Como chegar', text: 'Estamos na Avenida Cinco, 520, no Bosque dos Eucaliptos, em Nova Odessa.', href: 'https://maps.app.goo.gl/G3EwEH6C3pj4SuEk9', linkLabel: 'Abrir rota no Google Maps' },
-{ label: 'Bolos decorados', text: 'Os bolos decorados são feitos à mão pela Gabi. Para encomendar, fale com a equipe pelo WhatsApp e conte o tema e a data da comemoração.', href: 'bolos-decorados.html', linkLabel: 'Ver bolos decorados' },
-{ label: 'Reservar mesa', text: 'Para garantir uma mesa em um dia e horário, peça a sua reserva na aba Reservar mesa. A nossa equipe confirma pelo seu WhatsApp.', href: 'reservar-mesa.html', linkLabel: 'Reservar mesa' },
-{ label: 'Fila de espera', text: 'Sem reserva? Ao chegar, leia o QR Code na entrada, entre na fila pelo celular e acompanhe a sua posição. A gente avisa no WhatsApp quando a mesa estiver pronta.', href: 'fila-de-espera.html', linkLabel: 'Ver como funciona' },
-{ label: 'Encomendas', text: 'Para encomendas dos nossos produtos, pedimos dois dias úteis de antecedência. Você combina tudo com a equipe pelo WhatsApp.', href: 'https://wa.me/message/5DKFRZGZQELSH1', linkLabel: 'Fazer encomenda no WhatsApp' },
-{ label: 'Falar com uma pessoa', text: 'Claro! A nossa equipe atende você pelo WhatsApp.', href: 'https://wa.me/message/5DKFRZGZQELSH1', linkLabel: 'Abrir o WhatsApp' }
-];
 const meu = s.meu;
 const st = meu ? meu.status : '';
 return {

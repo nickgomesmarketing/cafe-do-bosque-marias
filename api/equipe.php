@@ -90,7 +90,9 @@ if ($a === 'reservas') {
     $out = [];
     foreach ($q->fetchAll() as $r) {
         $out[] = ['id' => (int)$r['id'], 'cod' => 'R ' . (100 + (int)$r['id']), 'nome' => $r['nome'], 'fone' => $r['fone'],
-                  'pessoas' => (int)$r['pessoas'], 'data' => $r['data'], 'hora' => $r['hora'], 'obs' => $r['obs'], 'status' => $r['status']];
+                  'pessoas' => (int)$r['pessoas'], 'adultos' => (int)$r['adultos'], 'criancas' => (int)$r['criancas'], 'servico' => $r['servico'],
+                  'area' => $r['area'], 'festa' => (int)$r['festa'], 'mobilidade' => (int)$r['mobilidade'],
+                  'data' => $r['data'], 'hora' => $r['hora'], 'obs' => $r['obs'], 'status' => $r['status']];
     }
     responder(['itens' => $out]);
 }
