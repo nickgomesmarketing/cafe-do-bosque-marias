@@ -216,7 +216,8 @@ function desenhaRes(){
     if(r.status==='pendente'){
       var pz=el('a','btn zap','Pedir sinal no WhatsApp');pz.target='_blank';pz.rel='noopener';pz.href=wa(r.fone,'Oi, '+primeiro(r.nome)+'! Recebemos o seu pedido de reserva no Café do Bosque Maria\u0027s: '+quando+', para '+r.pessoas+' pessoa(s).\n\nPara confirmar, solicitamos um sinal de R$ 50,00 via Pix. Esse valor será integralmente descontado do consumo no dia da visita. Vou te enviar a chave Pix por aqui, tudo bem? 🤎');a.appendChild(pz);
       var ok=el('button','btn','Confirmar (sinal pago)');ok.onclick=acao('res_confirmar',r.id);a.appendChild(ok);
-      var no=el('button','btn out','Sem vaga');no.onclick=acao('res_semvaga',r.id);a.appendChild(no);
+      var nv=el('a','btn out','Avisar que não há vaga');nv.target='_blank';nv.rel='noopener';nv.href=wa(r.fone,'Oi, '+primeiro(r.nome)+'! Agradecemos o seu pedido de reserva no Café do Bosque Maria\u0027s. Infelizmente não temos vaga para '+quando+'. Podemos tentar outra data ou outro serviço? Responda por aqui e a gente combina. 🤎');a.appendChild(nv);
+      var cp=el('button','btn out','Cancelar');cp.onclick=acao('res_cancelar',r.id);a.appendChild(cp);
     }else if(r.status==='confirmada'){
       var z=el('a','btn zap','Avisar no WhatsApp');z.target='_blank';z.rel='noopener';z.href=wa(r.fone,'Sua reserva foi confirmada!\n\nAguardamos você no dia '+dia+', às '+r.hora.replace(':','h').replace('h00','h')+', para '+sv+'.\n\n📍 Quantidade de pessoas: '+r.pessoas+'\n\n🎉 Caso haja decoração previamente combinada, você poderá chegar alguns minutos antes, conforme alinhado.\n\n✅ Recebemos a confirmação da sua reserva mediante o pagamento do sinal via Pix. Esse valor será descontado do consumo no dia da visita.\n\nEstamos muito felizes em recebê-los e esperamos proporcionar um momento especial para você e sua família! 🤎☕🍃');a.appendChild(z);
       var cn=el('button','btn out','Cancelar');cn.onclick=acao('res_cancelar',r.id);a.appendChild(cn);
