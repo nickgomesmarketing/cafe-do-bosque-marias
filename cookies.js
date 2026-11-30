@@ -15,7 +15,7 @@
     if (document.getElementById('cdb-ck')) return;
     var st = document.createElement('style'); st.id = 'cdb-ck-css'; st.textContent = css; document.head.appendChild(st);
     var d = document.createElement('div'); d.id = 'cdb-ck'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Aviso de cookies e privacidade');
-    d.innerHTML = '<b>Sua privacidade importa</b>Usamos cookies e armazenamento do navegador essenciais para o site funcionar (ex.: acompanhar sua reserva ou fila). Ao aceitar, você concorda também com cookies de preferência e eventuais medições de uso, conforme nossa <a href="privacidade.html">Política de Privacidade e Cookies</a>.' +
+    d.innerHTML = '<b>Sua privacidade importa</b>Usamos cookies e armazenamento do navegador essenciais para o site funcionar (ex.: acompanhar sua reserva ou fila). Ao aceitar, você concorda também com cookies de preferência e eventuais medições de uso, conforme nossa <a href="privacidade">Política de Privacidade e Cookies</a>.' +
       '<div class="r"><button class="ok" type="button" data-c="todos">Aceitar</button><button type="button" data-c="essenciais">Apenas essenciais</button></div>';
     d.addEventListener('click', function (e) {
       var c = e.target && e.target.getAttribute && e.target.getAttribute('data-c');
