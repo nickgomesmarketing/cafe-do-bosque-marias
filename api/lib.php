@@ -1,6 +1,13 @@
 <?php
 declare(strict_types=1);
 
+// Segurança: nunca mostrar erro técnico ao visitante; registrar só no log do servidor.
+ini_set('display_errors', '0'); ini_set('display_startup_errors', '0'); ini_set('log_errors', '1');
+error_reporting(E_ALL);
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: same-origin');
+set_exception_handler(function ($e) { error_log('[cdb] ' . get_class($e) . ': ' . $e->getMessage()); if (!headers_sent()) { http_response_code(500); header('Content-Type: application/json; charset=utf-8'); } echo json_encode(['erro' => 'Algo deu errado. Tente de novo em instantes.']); exit; });
+
 $cfgFile = __DIR__ . '/config.php';
 if (!is_file($cfgFile)) { responder(['erro' => 'Servidor ainda não configurado.'], 500); }
 $CFG = require $cfgFile;
@@ -87,6 +94,18 @@ function fone_fmt(string $d): string {
     if (strlen($d) === 10) { return '(' . substr($d, 0, 2) . ') ' . substr($d, 2, 4) . '-' . substr($d, 6); }
     return $d;
 }
+// Registro de auditoria (quem fez o quê). Nunca grava senha nem token.
+function auditar(string $usuario, string $acao, string $detalhe = ''): void {
+    try {
+        $pdo = db();
+        $mysql = strpos($GLOBALS['CFG']['db_dsn'], 'mysql') === 0;
+        $pk = $mysql ? 'INT AUTO_INCREMENT PRIMARY KEY' : 'INTEGER PRIMARY KEY AUTOINCREMENT';
+        $pdo->exec("CREATE TABLE IF NOT EXISTS auditoria (id $pk, ts INT NOT NULL, usuario VARCHAR(40) NOT NULL, acao VARCHAR(40) NOT NULL, detalhe VARCHAR(200) NOT NULL DEFAULT '', ip VARCHAR(45) NOT NULL DEFAULT '')");
+        $pdo->prepare("INSERT INTO auditoria (ts, usuario, acao, detalhe, ip) VALUES (?,?,?,?,?)")->execute([time(), substr($usuario, 0, 40), substr($acao, 0, 40), substr($detalhe, 0, 200), ip()]);
+        $pdo->prepare("DELETE FROM auditoria WHERE ts<?")->execute([time() - 400 * 86400]);
+    } catch (Throwable $e) { error_log('[cdb] auditoria: ' . $e->getMessage()); }
+}
+function robo(array $d): void { if (trim((string)($d['site'] ?? '')) !== '') { erro('Requisição inválida.', 400); } }
 function token(): string { return bin2hex(random_bytes(16)); }
 function hoje(): string { return date('Y-m-d'); }
 

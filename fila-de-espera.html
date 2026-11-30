@@ -153,6 +153,7 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 </div>
 </div>
 <sc-if value="{{erro}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #8E1B16; font-weight: 700">{{erro}}</span></sc-if>
+<div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label>Não preencha este campo<input type="text" id="cdb-site" name="site" tabindex="-1" autocomplete="off"></label></div>
 <button type="button" onClick="{{entrar}}" style="margin-top: auto; min-height: 52px; border: 0; border-radius: 999px; background: #A3211B; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Entrar na fila</button>
 <span style="font-size: 12px; color: #55463A; text-align: center">Usamos o seu WhatsApp só para chamar você.</span>
 </div>
@@ -308,7 +309,7 @@ if (s.enviando) { return; }
 if (!s.nome.trim()) { this.setState({ erro: 'Digite seu nome para entrar na fila.' }); return; }
 if (fone10(s.fone).length < 10) { this.setState({ erro: 'Digite o seu WhatsApp com DDD, para a gente chamar você.' }); return; }
 this.setState({ enviando: true, erro: '' });
-chamar('api/fila.php?a=entrar', { nome: s.nome.trim(), fone: s.fone, pessoas: s.pessoas }).then((m) => {
+chamar('api/fila.php?a=entrar', { nome: s.nome.trim(), fone: s.fone, pessoas: s.pessoas, site: (document.getElementById('cdb-site') || {}).value || '' }).then((m) => {
 lsSet('cdb_fila', m.token);
 this.setState({ token: m.token, meu: m, ultimoStatus: m.status, enviando: false });
 }).catch((e) => this.setState({ enviando: false, erro: e.message }));

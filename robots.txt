@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /api/
+Disallow: /painel.html
+Disallow: /fila.html
+Disallow: /qr-fila.html
+Sitemap: https://cafedobosquemarias.com.br/sitemap.xml

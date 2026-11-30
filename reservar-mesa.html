@@ -215,6 +215,7 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 <sc-if value="{{erro}}" hint-placeholder-val="{{false}}"><div role="alert" style="font-size: 14px; color: #8E1B16; font-weight: 700; background: #F8E6E2; border-radius: 12px; padding: 12px 16px">{{erro}}</div></sc-if>
 
 <div style="display: flex; flex-direction: column; gap: 10px">
+<div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label>Não preencha este campo<input type="text" id="cdb-site" name="site" tabindex="-1" autocomplete="off"></label></div>
 <button type="button" onClick="{{pedir}}" style="min-height: 54px; border: 0; border-radius: 999px; background: #A3211B; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Pedir reserva</button>
 <span style="font-size: 13px; color: #55463A; text-align: center">A reserva só vale depois da confirmação da nossa equipe, com o pagamento do sinal.</span>
 </div>
@@ -396,7 +397,7 @@ if (!s.nome.trim()) { this.setState({ erro: 'Digite o seu nome.' }); return; }
 if (fone10(s.fone).length < 10) { this.setState({ erro: 'Digite o seu WhatsApp com DDD, para a equipe falar com você.' }); return; }
 if (!s.aceito) { this.setState({ erro: 'Marque que leu e concorda com as regras da reserva.' }); return; }
 this.setState({ enviando: true, erro: '' });
-chamar('api/reservas.php?a=criar', { servico: s.serv, data: diaSel.data, adultos: s.adultos, criancas: s.criancas, area: s.area, festa: s.festa, mobilidade: s.mob, nome: s.nome.trim(), fone: s.fone, obs: s.obs.trim() }).then((m) => {
+chamar('api/reservas.php?a=criar', { servico: s.serv, data: diaSel.data, adultos: s.adultos, criancas: s.criancas, area: s.area, festa: s.festa, mobilidade: s.mob, nome: s.nome.trim(), fone: s.fone, obs: s.obs.trim(), site: (document.getElementById('cdb-site') || {}).value || '' }).then((m) => {
 lsSet('cdb_res', m.token);
 this.setState({ token: m.token, meu: m, enviando: false });
 }).catch((e) => { this.setState({ enviando: false, erro: e.message }); this.carregarDatas(); });

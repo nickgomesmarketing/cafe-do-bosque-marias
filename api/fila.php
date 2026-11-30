@@ -30,7 +30,7 @@ if ($a === 'resumo') {
 
 if ($a === 'entrar') {
     exigir_post();
-    $d = entrada();
+    $d = entrada(); robo($d);
     $nome = limpar_nome($d['nome'] ?? '');
     $fone = so_digitos($d['fone'] ?? '');
     $pessoas = (int)($d['pessoas'] ?? 0);

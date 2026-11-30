@@ -51,7 +51,7 @@ if ($a === 'dias') {
 
 if ($a === 'criar') {
     exigir_post();
-    $d = entrada();
+    $d = entrada(); robo($d);
     $nome = limpar_nome($d['nome'] ?? '');
     $fone = so_digitos($d['fone'] ?? '');
     $sk = (string)($d['servico'] ?? '');

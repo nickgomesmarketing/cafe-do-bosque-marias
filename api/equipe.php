@@ -15,13 +15,15 @@ if ($a === 'login') {
     $hash = $CFG['equipe'][$user] ?? '$2y$10$invalidinvalidinvalidinvalidinvalidinvalidinvalidinvalidi';
     if (!password_verify($senha, $hash)) {
         $pdo->prepare("INSERT INTO falhas_login (ip, ts) VALUES (?,?)")->execute([ip(), time()]);
+        auditar($user ?: '?', 'login_falhou');
         usleep(700000);
         erro('Usuário ou senha incorretos.', 401);
     }
     sessao(); session_regenerate_id(true); $_SESSION['equipe'] = time(); $_SESSION['usuario'] = $user;
+    auditar($user, 'login');
     responder(['ok' => true]);
 }
-if ($a === 'logout') { exigir_post(); sessao(); $_SESSION = []; session_destroy(); responder(['ok' => true]); }
+if ($a === 'logout') { exigir_post(); sessao(); auditar((string)($_SESSION['usuario'] ?? '?'), 'logout'); $_SESSION = []; session_destroy(); responder(['ok' => true]); }
 if ($a === 'eu') { responder(['logada' => equipe_logada(), 'usuario' => $_SESSION['usuario'] ?? '']); }
 
 exigir_equipe();
@@ -37,7 +39,7 @@ if ($a === 'espera_salvar') {
     exigir_post();
     $d = entrada(); $b = (int)($d['base'] ?? -1); $p = (int)($d['passo'] ?? -1);
     if ($b < 0 || $b > 240 || $p < 0 || $p > 60) { erro('Informe a espera de 0 a 240 min e o acréscimo de 0 a 60 min.'); }
-    cfg_set('espera_base', $b); cfg_set('espera_passo', $p);
+    cfg_set('espera_base', $b); cfg_set('espera_passo', $p); auditar((string)($_SESSION['usuario'] ?? '?'), 'espera_salvar', "base $b passo $p");
     responder(['ok' => true]);
 }
 if ($a === 'fila') {
@@ -64,6 +66,7 @@ if (in_array($a, ['fila_chamar', 'fila_sentou', 'fila_naoveio'], true)) {
     $agora = time();
     $pdo->prepare("UPDATE fila SET status=?, atualizado=?, chamado=CASE WHEN ?='chamado' THEN ? ELSE chamado END WHERE id=?")
         ->execute([$novo, $agora, $novo, $agora, $id]);
+    auditar((string)($_SESSION['usuario'] ?? '?'), $a, 'fila #' . $id);
     responder(['ok' => true]);
 }
 if ($a === 'fila_add') {
@@ -101,6 +104,7 @@ if (in_array($a, ['res_confirmar', 'res_semvaga', 'res_cancelar'], true)) {
     $id = (int)(entrada()['id'] ?? 0);
     $novo = ['res_confirmar' => 'confirmada', 'res_semvaga' => 'sem_vaga', 'res_cancelar' => 'cancelada'][$a];
     $pdo->prepare("UPDATE reservas SET status=?, atualizado=? WHERE id=?")->execute([$novo, time(), $id]);
+    auditar((string)($_SESSION['usuario'] ?? '?'), $a, 'reserva #' . $id);
     responder(['ok' => true]);
 }
 erro('Ação desconhecida.', 404);
