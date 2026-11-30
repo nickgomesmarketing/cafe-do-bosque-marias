@@ -209,6 +209,7 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 <span>💰 Os valores do cardápio (café colonial, almoço e à la carte) podem mudar até a data da visita.</span>
 <span>🎂 Não permitimos a entrada de alimentos e bebidas de fora, incluindo bolos, doces e itens de comemoração.</span>
 <button type="button" role="checkbox" aria-checked="{{aceitoOn}}" onClick="{{togAceito}}" class="rq-chk" style="margin-top: 6px; background: #FFFFFF"><span class="rq-box">{{aceitoBox}}</span><span><b>Li e concordo com as regras da reserva</b></span></button>
+<p style="margin: 6px 0 0; font-size: 13px; color: #55463A">Usamos seus dados (nome, WhatsApp e detalhes do pedido) só para atender sua reserva. Veja a <a href="privacidade.html" style="color: #A4231C">Política de Privacidade</a>.</p>
 </div>
 
 <sc-if value="{{erro}}" hint-placeholder-val="{{false}}"><div role="alert" style="font-size: 14px; color: #8E1B16; font-weight: 700; background: #F8E6E2; border-radius: 12px; padding: 12px 16px">{{erro}}</div></sc-if>
@@ -310,7 +311,7 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 </div>
 <div style="border-top: 1px solid #4A3C30; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: #C9BCA6">
 <span>Café do Bosque Maria's · Nova Odessa, SP</span>
-<span>Site feito por Nick Gomes</span>
+<span><a class="lk" href="privacidade.html">Privacidade e cookies</a> · <a class="lk" href="#" data-cookies>Preferências de cookies</a> · Site feito por Nick Gomes</span>
 </div>
 </div>
 </footer>
@@ -410,5 +411,6 @@ meuMsg: meu ? (sttu === 'confirmada' ? msgConf(meu) : msgNao(meu)) : ''
 DCLogic.mount(Component);
 </script>
 <script src="bosquinho.js" defer></script>
+<script src="cookies.js" defer></script>
 </body>
 </html>

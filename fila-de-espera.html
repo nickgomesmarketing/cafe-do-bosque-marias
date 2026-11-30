@@ -142,6 +142,7 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 <div style="display: flex; flex-direction: column; gap: 6px">
 <label for="fila-fone" style="font-size: 14px; font-weight: 700">Seu WhatsApp (com DDD)</label>
 <input id="fila-fone" type="text" inputmode="tel" value="{{fone}}" onChange="{{setFone}}" placeholder="(19) 9 0000-0000" autocomplete="off" style="min-height: 48px; box-sizing: border-box; border: 1.5px solid #B9A88A; border-radius: 12px; padding: 10px 14px; font-family: inherit; font-size: 16px; background: #FFFFFF; color: #2B2118">
+<p style="margin: 6px 0 0; font-size: 13px; color: #55463A">Usamos seus dados (nome, WhatsApp e detalhes do pedido) só para atender sua vez na fila. Veja a <a href="privacidade.html" style="color: #A4231C">Política de Privacidade</a>.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 14px; font-weight: 700">Quantas pessoas?</span>
@@ -233,7 +234,7 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 </div>
 <div style="border-top: 1px solid #4A3C30; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: #C9BCA6">
 <span>Café do Bosque Maria's · Nova Odessa, SP</span>
-<span>Site feito por Nick Gomes</span>
+<span><a class="lk" href="privacidade.html">Privacidade e cookies</a> · <a class="lk" href="#" data-cookies>Preferências de cookies</a> · Site feito por Nick Gomes</span>
 </div>
 </div>
 </footer>
@@ -327,5 +328,6 @@ frente: meu ? (meu.aFrente === 0 ? 'Você é o próximo!' : (meu.aFrente === 1 ?
 DCLogic.mount(Component);
 </script>
 <script src="bosquinho.js" defer></script>
+<script src="cookies.js" defer></script>
 </body>
 </html>
