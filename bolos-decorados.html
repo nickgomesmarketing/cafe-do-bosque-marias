@@ -196,7 +196,31 @@ header nav a.btn{margin:8px 0 0!important;justify-content:center;min-height:50px
 </div>
 </x-dc>
 <script>
-DCLogic.mount(class extends DCLogic { renderVals() { return {}; } });
+
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { sel: -1 };
+}
+renderVals() {
+const gIds = ["img/bolo-azul.jpg", "img/b01.jpg", "img/b02.jpg", "img/b03.jpg", "img/b04.jpg", "img/b05.jpg", "img/b06.jpg", "img/b07.jpg", "img/b08.jpg", "img/b09.jpg", "img/b10.jpg", "img/b11.jpg", "img/b12.jpg", "img/b13.jpg", "img/b14.jpg", "img/b15.jpg", "img/b16.jpg", "img/b17.jpg", "img/b18.jpg", "img/b19.jpg"];
+const gAlts = ["Bolo de dois andares com degradê azul e estrelas douradas", "Bolo rosa com coração desenhado e bordas de chantilly", "Bolo naked com morangos, amoras e mirtilos", "Bolo branco com flores rosas feitas à mão", "Bolo rosa-claro com laços e babados", "Bolo com o número 30 dentro de uma coroa de flores", "Bolo com a palavra Baby em dourado e corações coloridos", "Bolo retangular com rosetas rosadas e a palavra Welcome", "Bolo com a frase 20 e tantos planos e florzinhas", "Bolo vermelho e branco de dois andares com chantilly", "Bolo retangular com a frase 80 e tantas histórias e ramo de lavanda", "Bolo com flores cor-de-rosa e a frase Happy Birthday", "Bolo branco com rosas e babados vermelhos", "Bolo com ondas azuis pintadas à mão", "Bolo de chá revelação com a frase Boy or girl", "Bolo com casquinhas de sorvete e cerejas", "Bolo rosa com merengues e cupcakes decorados", "Bolo de dois andares com degradê azul e detalhes dourados", "Bolo com lavandas pintadas", "Bolo com folhas em relevo e detalhes azuis"];
+const n = gIds.length;
+const sel = this.state.sel;
+const blob = (i) => gIds[i];
+return {
+cakes: gIds.map((id, i) => ({ src: blob(i), alt: gAlts[i], rotulo: 'Ampliar foto: ' + gAlts[i], abrir: () => this.setState({ sel: i }) })),
+temSel: sel >= 0,
+selSrc: sel >= 0 ? blob(sel) : '',
+selAlt: sel >= 0 ? gAlts[sel] : '',
+fechar: () => this.setState({ sel: -1 }),
+anterior: () => this.setState({ sel: (sel + n - 1) % n }),
+proxima: () => this.setState({ sel: (sel + 1) % n })
+};
+}
+}
+
+DCLogic.mount(Component);
 </script>
 <script src="bosquinho.js" defer></script>
 </body>
