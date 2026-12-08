@@ -157,7 +157,7 @@ function salvarCfg(){
   }).catch(function(e){msgCfg(e.message==='401'?'Sessão expirada. Entre de novo.':('Não salvou: '+e.message),true);}).then(function(){salvando=false;$('c-salvar').disabled=false;$('c-salvar').textContent='Salvar';});
 }
 $('c-salvar').onclick=salvarCfg;
-function acao(a,id){return function(){api(a,{id:id}).then(atualizar).catch(function(e){alert(e.message);});};}
+function acao(a,id){return function(){api(a,{id:id}).then(atualizar).catch(function(e){if(e.message!=='401'){alert(e.message);atualizar();}});};}
 
 function desenhaFila(){
   var d=ST.fila;if(!d)return;

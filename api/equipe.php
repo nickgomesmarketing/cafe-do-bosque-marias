@@ -9,6 +9,7 @@ if ($a === 'login') {
     $pdo->prepare("DELETE FROM falhas_login WHERE ts<?")->execute([time() - 900]);
     $q = $pdo->prepare("SELECT COUNT(*) FROM falhas_login WHERE ip=?"); $q->execute([ip()]);
     if ((int)$q->fetchColumn() >= 8) { erro('Muitas tentativas. Aguarde 15 minutos.', 429); }
+    if ((int)$pdo->query("SELECT COUNT(*) FROM falhas_login")->fetchColumn() >= 120) { erro('Muitas tentativas. Aguarde alguns minutos.', 429); }   // trava global contra ataque distribuído
     $d = entrada();
     $senha = (string)($d['senha'] ?? '');
     $user = strtolower(trim((string)($d['usuario'] ?? '')));
@@ -19,12 +20,12 @@ if ($a === 'login') {
         usleep(700000);
         erro('Usuário ou senha incorretos.', 401);
     }
-    sessao(); session_regenerate_id(true); $_SESSION['equipe'] = time(); $_SESSION['usuario'] = $user;
+    sessao(); session_regenerate_id(true); $_SESSION['equipe'] = time(); $_SESSION['ult'] = time(); $_SESSION['usuario'] = $user;
     auditar($user, 'login');
     responder(['ok' => true]);
 }
 if ($a === 'logout') { exigir_post(); sessao(); auditar((string)($_SESSION['usuario'] ?? '?'), 'logout'); $_SESSION = []; session_destroy(); responder(['ok' => true]); }
-if ($a === 'eu') { responder(['logada' => equipe_logada(), 'usuario' => $_SESSION['usuario'] ?? '']); }
+if ($a === 'eu') { $l = equipe_logada(); responder(['logada' => $l, 'usuario' => $l ? ($_SESSION['usuario'] ?? '') : '']); }
 
 exigir_equipe();
 $pdo = db();
@@ -63,9 +64,12 @@ if (in_array($a, ['fila_chamar', 'fila_sentou', 'fila_naoveio'], true)) {
     exigir_post();
     $id = (int)(entrada()['id'] ?? 0);
     $novo = ['fila_chamar' => 'chamado', 'fila_sentou' => 'sentou', 'fila_naoveio' => 'naoveio'][$a];
+    $de = ['fila_chamar' => ['aguardando'], 'fila_sentou' => ['aguardando', 'chamado'], 'fila_naoveio' => ['aguardando', 'chamado']][$a];
     $agora = time();
-    $pdo->prepare("UPDATE fila SET status=?, atualizado=?, chamado=CASE WHEN ?='chamado' THEN ? ELSE chamado END WHERE id=?")
-        ->execute([$novo, $agora, $novo, $agora, $id]);
+    $ph = implode(',', array_fill(0, count($de), '?'));
+    $q = $pdo->prepare("UPDATE fila SET status=?, atualizado=?, chamado=CASE WHEN ?='chamado' THEN ? ELSE chamado END WHERE id=? AND dia=? AND status IN ($ph)");
+    $q->execute(array_merge([$novo, $agora, $novo, $agora, $id, hoje()], $de));
+    if ($q->rowCount() < 1) { erro('Essa senha já foi atualizada. A tela vai recarregar.', 409); }
     auditar((string)($_SESSION['usuario'] ?? '?'), $a, 'fila #' . $id);
     responder(['ok' => true]);
 }
@@ -99,11 +103,15 @@ if ($a === 'reservas') {
     }
     responder(['itens' => $out]);
 }
-if (in_array($a, ['res_confirmar', 'res_semvaga', 'res_cancelar'], true)) {
+if (in_array($a, ['res_confirmar', 'res_cancelar'], true)) {
     exigir_post();
     $id = (int)(entrada()['id'] ?? 0);
-    $novo = ['res_confirmar' => 'confirmada', 'res_semvaga' => 'sem_vaga', 'res_cancelar' => 'cancelada'][$a];
-    $pdo->prepare("UPDATE reservas SET status=?, atualizado=? WHERE id=?")->execute([$novo, time(), $id]);
+    $novo = ['res_confirmar' => 'confirmada', 'res_cancelar' => 'cancelada'][$a];
+    $de = $a === 'res_confirmar' ? ['pendente'] : ['pendente', 'confirmada'];
+    $ph = implode(',', array_fill(0, count($de), '?'));
+    $q = $pdo->prepare("UPDATE reservas SET status=?, atualizado=? WHERE id=? AND status IN ($ph)");
+    $q->execute(array_merge([$novo, time(), $id], $de));
+    if ($q->rowCount() < 1) { erro('Essa reserva já foi atualizada. A tela vai recarregar.', 409); }
     auditar((string)($_SESSION['usuario'] ?? '?'), $a, 'reserva #' . $id);
     responder(['ok' => true]);
 }

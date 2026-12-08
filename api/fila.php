@@ -45,7 +45,11 @@ if ($a === 'entrar') {
     $q = $pdo->prepare("SELECT * FROM fila WHERE dia=? AND fone=? AND status IN ('aguardando','chamado') ORDER BY id DESC LIMIT 1");
     $q->execute([hoje(), $fone]);
     $dup = $q->fetch();
-    if ($dup) { responder(['token' => $dup['token']] + ticket_publico($dup, $min)); }
+    if ($dup) {
+        // só devolve a senha existente para quem a criou (mesmo aparelho/rede); senão, ninguém pega a senha de outra pessoa pelo telefone
+        if (hash_equals((string)$dup['ip'], ip())) { responder(['token' => $dup['token']] + ticket_publico($dup, $min)); }
+        erro('Já existe uma senha ativa para esse WhatsApp. Procure a recepção.', 409);
+    }
     for ($t = 0; $t < 5; $t++) {
         try {
             $q = $pdo->prepare("SELECT COALESCE(MAX(n),0)+1 FROM fila WHERE dia=?");

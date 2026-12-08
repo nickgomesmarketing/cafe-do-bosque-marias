@@ -14,7 +14,7 @@
     fila: { label: 'Fila de espera', text: 'Sem reserva? A gente também atende por ordem de chegada. Ao chegar, leia o QR Code na entrada, entre na fila pelo celular e acompanhe a sua posição. Avisamos no WhatsApp quando a mesa estiver pronta.', href: 'fila-de-espera', linkLabel: 'Ver como funciona' },
     bolos: { label: 'Bolos decorados', text: 'Os nossos bolos decorados são feitos à mão pela Gabi, com muito carinho. O prazo é de 3 dias úteis, e não há valor mínimo. Você conta o tema e a data da comemoração pelo WhatsApp e a equipe cuida do resto.', href: 'bolos-decorados', linkLabel: 'Ver bolos decorados' },
     encomendas: { label: 'Encomendas', text: 'Para encomendar os nossos produtos, é só chamar a equipe pelo WhatsApp. O prazo é de 3 dias úteis e não há valor mínimo. 🥖', href: WA, linkLabel: 'Fazer encomenda no WhatsApp' },
-    kids: { label: 'Espaço kids', text: 'Temos um espaço kids para a criançada brincar enquanto os adultos tomam café com calma. Criança até 4 anos não paga o café colonial. 🧒', href: 'espaco-kids', linkLabel: 'Conhecer o espaço kids' },
+    kids: { label: 'Espaço kids', text: 'Temos um espaço kids para a criançada brincar enquanto os adultos tomam café com calma. 🧒', href: 'espaco-kids', linkLabel: 'Conhecer o espaço kids' },
     pessoa: { label: 'Falar com uma pessoa', text: 'Claro! A nossa equipe atende você pelo WhatsApp, com todo prazer. 🤎', href: WA, linkLabel: 'Abrir o WhatsApp' }
   };
   T.chegar.href = 'https://www.google.com/maps/search/?api=1&query=Avenida+Cinco,+932,+Bosque+dos+Eucaliptos,+Nova+Odessa,+SP';

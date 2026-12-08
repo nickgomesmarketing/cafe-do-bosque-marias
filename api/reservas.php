@@ -79,13 +79,24 @@ if ($a === 'criar') {
     $q = $pdo->prepare("SELECT COUNT(*) FROM reservas WHERE ip=? AND criado>?");
     $q->execute([ip(), time() - 3600]);
     if ((int)$q->fetchColumn() >= 5) { erro('Muitas tentativas. Fale com a equipe pelo WhatsApp.', 429); }
-    if (ocupados($pdo, $data, $hora) + $pessoas > LUGARES) { erro('Esse dia está lotado para ' . $sv['nome'] . '. Escolha outra data ou fale com a equipe.'); }
-    $tk = token(); $agora = time();
-    $q = $pdo->prepare("INSERT INTO reservas (token,nome,fone,pessoas,data,hora,obs,status,ip,criado,atualizado,servico,adultos,criancas,area,festa,mobilidade) VALUES (?,?,?,?,?,?,?,'pendente',?,?,?,?,?,?,?,?,?)");
-    $q->execute([$tk, $nome, $fone, $pessoas, $data, $hora, $obs, ip(), $agora, $agora, $sk, $adultos, $criancas, $area, $festa, $mob]);
-    $id = (int)$pdo->lastInsertId();
-    $q = $pdo->prepare("SELECT * FROM reservas WHERE id=?"); $q->execute([$id]);
-    responder(['token' => $tk] + pub($q->fetch()));
+    // limites por telefone: no máximo 3 pedidos ativos e nenhum repetido para o mesmo dia e serviço
+    $q = $pdo->prepare("SELECT COUNT(*) FROM reservas WHERE fone=? AND data>=? AND status IN ('pendente','confirmada')");
+    $q->execute([$fone, hoje()]);
+    if ((int)$q->fetchColumn() >= 3) { erro('Esse WhatsApp já tem pedidos de reserva em andamento. Fale com a equipe para alterar ou incluir outro.', 429); }
+    $q = $pdo->prepare("SELECT COUNT(*) FROM reservas WHERE fone=? AND data=? AND servico=? AND status IN ('pendente','confirmada')");
+    $q->execute([$fone, $data, $sk]);
+    if ((int)$q->fetchColumn() > 0) { erro('Já recebemos um pedido seu para esse dia e esse serviço. A equipe chama você no WhatsApp.', 409); }
+    // verificação de lugares e gravação juntas e com exclusividade: duas pessoas ao mesmo tempo não estouram a lotação
+    $res = com_trava("res|$data|$hora", function () use ($pdo, $data, $hora, $pessoas, $sv, $nome, $fone, $obs, $sk, $adultos, $criancas, $area, $festa, $mob) {
+        if (ocupados($pdo, $data, $hora) + $pessoas > LUGARES) { return ['erro' => 'Esse dia está lotado para ' . $sv['nome'] . '. Escolha outra data ou fale com a equipe.']; }
+        $tk = token(); $agora = time();
+        $q = $pdo->prepare("INSERT INTO reservas (token,nome,fone,pessoas,data,hora,obs,status,ip,criado,atualizado,servico,adultos,criancas,area,festa,mobilidade) VALUES (?,?,?,?,?,?,?,'pendente',?,?,?,?,?,?,?,?,?)");
+        $q->execute([$tk, $nome, $fone, $pessoas, $data, $hora, $obs, ip(), $agora, $agora, $sk, $adultos, $criancas, $area, $festa, $mob]);
+        $q = $pdo->prepare("SELECT * FROM reservas WHERE token=?"); $q->execute([$tk]);
+        return ['tk' => $tk, 'r' => $q->fetch()];
+    });
+    if (isset($res['erro'])) { erro($res['erro']); }
+    responder(['token' => $res['tk']] + pub($res['r']));
 }
 
 if ($a === 'meu') {

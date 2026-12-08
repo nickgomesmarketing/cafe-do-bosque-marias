@@ -6,6 +6,7 @@ ini_set('display_errors', '0'); ini_set('display_startup_errors', '0'); ini_set(
 error_reporting(E_ALL);
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: same-origin');
+header('X-Robots-Tag: noindex, nofollow');
 set_exception_handler(function ($e) { error_log('[cdb] ' . get_class($e) . ': ' . $e->getMessage()); if (!headers_sent()) { http_response_code(500); header('Content-Type: application/json; charset=utf-8'); } echo json_encode(['erro' => 'Algo deu errado. Tente de novo em instantes.']); exit; });
 
 $cfgFile = __DIR__ . '/config.php';
@@ -69,12 +70,15 @@ function db(): PDO {
         }
         $pdo->exec("UPDATE config SET v='3' WHERE k='schema_v'");
     }
+    higiene($pdo);
     return $pdo;
 }
 
 function entrada(): array {
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') { return []; }
-    $j = json_decode((string)file_get_contents('php://input'), true);
+    $raw = (string)file_get_contents('php://input', false, null, 0, 20001);   // corpo limitado a 20 KB
+    if (strlen($raw) > 20000) { erro('Requisição grande demais.', 413); }
+    $j = json_decode($raw, true);
     return is_array($j) ? $j : [];
 }
 function exigir_post(): void {
@@ -83,11 +87,17 @@ function exigir_post(): void {
 }
 function ip(): string { return substr((string)($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45); }
 function limpar_nome($v): string {
-    $v = trim(preg_replace('/\s+/u', ' ', strip_tags((string)$v)));
+    $v = preg_replace('/[\x00-\x1F\x7F]/u', ' ', (string)$v);                 // sem caracteres de controle
+    $v = trim(preg_replace('/\s+/u', ' ', strip_tags($v)));
     return mb_substr($v, 0, 80);
 }
 function so_digitos($v): string { return preg_replace('/\D/', '', (string)$v); }
-function fone_valido(string $d): bool { return strlen($d) === 10 || strlen($d) === 11; }
+function fone_valido(string $d): bool {
+    if (strlen($d) !== 10 && strlen($d) !== 11) { return false; }
+    if (!preg_match('/^[1-9][1-9]/', $d)) { return false; }                  // DDD válido
+    if (preg_match('/^(\d)\1+$/', $d)) { return false; }                      // 00000000000, 11111111111...
+    return strlen($d) === 10 || $d[2] === '9';                                // celular com 9
+}
 function fone_fmt(string $d): string {
     if ($d === '') { return ''; }
     if (strlen($d) === 11) { return '(' . substr($d, 0, 2) . ') ' . substr($d, 2, 5) . '-' . substr($d, 7); }
@@ -105,6 +115,30 @@ function auditar(string $usuario, string $acao, string $detalhe = ''): void {
         $pdo->prepare("DELETE FROM auditoria WHERE ts<?")->execute([time() - 400 * 86400]);
     } catch (Throwable $e) { error_log('[cdb] auditoria: ' . $e->getMessage()); }
 }
+/** Executa $fn com exclusividade (evita duas reservas ao mesmo tempo estourarem a lotação). */
+function com_trava(string $chave, callable $fn) {
+    $pdo = db();
+    if (strpos($GLOBALS['CFG']['db_dsn'], 'mysql') === 0) {
+        $nome = 'cdb_' . substr(md5($chave), 0, 24);
+        $q = $pdo->prepare('SELECT GET_LOCK(?, 5)'); $q->execute([$nome]);
+        if ((int)$q->fetchColumn() !== 1) { erro('Muitos pedidos ao mesmo tempo. Tente de novo em instantes.', 503); }
+        try { return $fn(); } finally { $pdo->prepare('SELECT RELEASE_LOCK(?)')->execute([$nome]); }
+    }
+    $pdo->exec('BEGIN IMMEDIATE');
+    try { $r = $fn(); $pdo->exec('COMMIT'); return $r; } catch (Throwable $e) { $pdo->exec('ROLLBACK'); throw $e; }
+}
+/** Higiene de dados pessoais (LGPD): fila apagada após 30 dias, reservas após 180 dias. Roda no máximo 1x por dia. */
+function higiene(PDO $pdo): void {
+    try {
+        $q = $pdo->prepare("SELECT v FROM config WHERE k='higiene_dia'"); $q->execute(); $v = $q->fetchColumn();
+        if ($v === hoje()) { return; }
+        $pdo->prepare("DELETE FROM fila WHERE dia<?")->execute([date('Y-m-d', time() - 30 * 86400)]);
+        $pdo->prepare("DELETE FROM reservas WHERE data<?")->execute([date('Y-m-d', time() - 180 * 86400)]);
+        $pdo->prepare("DELETE FROM falhas_login WHERE ts<?")->execute([time() - 86400]);
+        if ($v === false) { $pdo->prepare("INSERT INTO config (k,v) VALUES ('higiene_dia',?)")->execute([hoje()]); }
+        else { $pdo->prepare("UPDATE config SET v=? WHERE k='higiene_dia'")->execute([hoje()]); }
+    } catch (Throwable $e) { error_log('[cdb] higiene: ' . $e->getMessage()); }
+}
 function robo(array $d): void { if (trim((string)($d['site'] ?? '')) !== '') { erro('Requisição inválida.', 400); } }
 function token(): string { return bin2hex(random_bytes(16)); }
 function hoje(): string { return date('Y-m-d'); }
@@ -116,7 +150,13 @@ function sessao(): void {
     session_name('cdb_equipe');
     session_start();
 }
-function equipe_logada(): bool { sessao(); return !empty($_SESSION['equipe']) && $_SESSION['equipe'] > time() - 12 * 3600; }
+function equipe_logada(): bool {
+    sessao();
+    if (empty($_SESSION['equipe']) || $_SESSION['equipe'] <= time() - 12 * 3600) { return false; }          // máx. 12 h por login
+    if (time() - (int)($_SESSION['ult'] ?? 0) > 3 * 3600) { $_SESSION = []; return false; }                // sai após 3 h parado
+    $_SESSION['ult'] = time();
+    return true;
+}
 function exigir_equipe(): void { if (!equipe_logada()) { erro('Faça login para continuar.', 401); } }
 
 function cfg_get(string $k, int $padrao): int {
